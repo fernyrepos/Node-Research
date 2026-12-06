@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <BetterResearchMenu.ResearchClusterDef>
+    <defName>Ferny_CloudVehicles</defName>
+    <label>Vehicles</label>
+    <color>(0.40, 0.60, 0.46)</color>
+    <priority>2</priority>
+    <maxDepth>2</maxDepth>
+    <seedMods>
+      <li>ferny.progressionvehicles</li>
+      <li>oskarpotocki.vanillavehiclesexpandedtier3</li>
+    </seedMods>
+  </BetterResearchMenu.ResearchClusterDef>
+
+</Defs>

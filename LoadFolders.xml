@@ -9,9 +9,12 @@
     <li IfModActive="hlx.UltratechAlteredCarbon">Mods and Shit/Altered Carbon 2</li>
     <li IfModActive="ferny.progressionkitchen">Mods and Shit/Progression Kitchen</li>
     <li IfModActive="ferny.progressionfurniture">Mods and Shit/Progression Furniture</li>
+    <li IfModActive="ferny.progressionarsenal">Mods and Shit/Progression Arsenal</li>
+    <li IfModActive="ferny.progressionvehicles">Mods and Shit/Progression Vehicles</li>
     <li IfModActive="ferny.progressionattire">Mods and Shit/Progression Attire</li>
     <li IfModActive="ferny.ProgressionEducation">Mods and Shit/Progression Education</li>
     <li IfModActive="Dubwise.DubsBadHygiene">Mods and Shit/Dubs Bad Hygiene</li>
+    <li IfModActiveAll="ferny.progressionwater,dubwise.dubsbadhygiene">Mods and Shit/Progression Water</li>
     <li IfModActive="ferny.progressionwarrants">Mods and Shit/Progression Warrants</li>
     <li IfModActive="astryl.AsAboveSoBelow2">Mods and Shit/As Above So Below 2</li>
     <li IfModActive="Ludeon.RimWorld.Odyssey">Mods and Shit/Odyssey</li>

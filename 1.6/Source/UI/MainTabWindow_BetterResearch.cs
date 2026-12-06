@@ -35,6 +35,7 @@ namespace BetterResearchMenu
         public Vector2 lastCenterForce;
 
         public bool isPhantom;
+        public bool isHistorical;
         public TechLevel phantomEra;
         public bool isGroupNode;
         public GroupNodeDef groupNodeDef;
@@ -137,40 +138,40 @@ namespace BetterResearchMenu
 
     [HotSwappable]
     [StaticConstructorOnStartup]
-    public class MainTabWindow_BetterResearch : MainTabWindow_Research
+    public partial class MainTabWindow_BetterResearch : MainTabWindow_Research
     {
-        private static Texture2D TexBubble = ContentFinder<Texture2D>.Get("UI/Bubble");
-        private static Texture2D TexGreenBubble = ContentFinder<Texture2D>.Get("UI/GreenBubble");
-        private static Texture2D TexOrangeBubble = ContentFinder<Texture2D>.Get("UI/OrangeBubble");
-        private static Texture2D TexSquare = ContentFinder<Texture2D>.Get("UI/Square");
-        private static Texture2D TexGreenSquare = ContentFinder<Texture2D>.Get("UI/GreenSquare");
-        private static Texture2D TexOrangeSquare = ContentFinder<Texture2D>.Get("UI/OrangeSquare");
+        private static Texture2D TexBubble = ContentFinder<Texture2D>.Get("NodeResearch/Bubble");
+        private static Texture2D TexGreenBubble = ContentFinder<Texture2D>.Get("NodeResearch/GreenBubble");
+        private static Texture2D TexOrangeBubble = ContentFinder<Texture2D>.Get("NodeResearch/OrangeBubble");
+        private static Texture2D TexSquare = ContentFinder<Texture2D>.Get("NodeResearch/Square");
+        private static Texture2D TexGreenSquare = ContentFinder<Texture2D>.Get("NodeResearch/GreenSquare");
+        private static Texture2D TexOrangeSquare = ContentFinder<Texture2D>.Get("NodeResearch/OrangeSquare");
         private static readonly Texture2D TexBarBg = SolidColorMaterials.NewSolidColorTexture(new Color(0.1f, 0.1f, 0.1f));
         private static readonly Texture2D TexBarFill = SolidColorMaterials.NewSolidColorTexture(new ColorInt(125, 183, 96).ToColor);
-        private static Texture2D TexCenter = ContentFinder<Texture2D>.Get("UI/CenterSlider");
-        private static Texture2D TexSpacing = ContentFinder<Texture2D>.Get("UI/SpacingSlider");
-        private static Texture2D TexContracting = ContentFinder<Texture2D>.Get("UI/ContractingSlider");
-        private static Texture2D TexPhysics = ContentFinder<Texture2D>.Get("UI/PhysicsToggle");
-        private static Texture2D TexVanilla = ContentFinder<Texture2D>.Get("UI/TreeToggle");
-        private static Texture2D TexLock = ContentFinder<Texture2D>.Get("UI/Lock");
-        private static Texture2D TexSettings = ContentFinder<Texture2D>.Get("UI/Settings");
-        private static Texture2D TexFullscreen = ContentFinder<Texture2D>.Get("UI/Fullscreen");
-        private static Texture2D TexAutoOpen = ContentFinder<Texture2D>.Get("UI/Auto");
-        private static Texture2D TexAnchor = ContentFinder<Texture2D>.Get("UI/anchor");
-        private static Texture2D TexScale = ContentFinder<Texture2D>.Get("UI/Scale");
-        private static Texture2D TexPreviousResult = ContentFinder<Texture2D>.Get("UI/PreviousResult");
-        private static Texture2D TexNextResult = ContentFinder<Texture2D>.Get("UI/NextResult");
+        private static Texture2D TexCenter = ContentFinder<Texture2D>.Get("NodeResearch/CenterSlider");
+        private static Texture2D TexSpacing = ContentFinder<Texture2D>.Get("NodeResearch/SpacingSlider");
+        private static Texture2D TexContracting = ContentFinder<Texture2D>.Get("NodeResearch/ContractingSlider");
+        private static Texture2D TexPhysics = ContentFinder<Texture2D>.Get("NodeResearch/PhysicsToggle");
+        private static Texture2D TexVanilla = ContentFinder<Texture2D>.Get("NodeResearch/TreeToggle");
+        private static Texture2D TexLock = ContentFinder<Texture2D>.Get("NodeResearch/Lock");
+        private static Texture2D TexSettings = ContentFinder<Texture2D>.Get("NodeResearch/Settings");
+        private static Texture2D TexFullscreen = ContentFinder<Texture2D>.Get("NodeResearch/Fullscreen");
+        private static Texture2D TexAutoOpen = ContentFinder<Texture2D>.Get("NodeResearch/Auto");
+        private static Texture2D TexAnchor = ContentFinder<Texture2D>.Get("NodeResearch/anchor");
+        private static Texture2D TexScale = ContentFinder<Texture2D>.Get("NodeResearch/Scale");
+        private static Texture2D TexPreviousResult = ContentFinder<Texture2D>.Get("NodeResearch/PreviousResult");
+        private static Texture2D TexNextResult = ContentFinder<Texture2D>.Get("NodeResearch/NextResult");
         private static Texture2D texGradient;
         public static Dictionary<TechLevel, Texture2D> TechLevelIcons = new Dictionary<TechLevel, Texture2D>
         {
-            { TechLevel.Undefined, ContentFinder<Texture2D>.Get("UI/TechLevels/AllTab") },
-            { TechLevel.Animal, ContentFinder<Texture2D>.Get("UI/TechLevels/Animal") },
-            { TechLevel.Neolithic, ContentFinder<Texture2D>.Get("UI/TechLevels/Neolithic") },
-            { TechLevel.Medieval, ContentFinder<Texture2D>.Get("UI/TechLevels/Medieval") },
-            { TechLevel.Industrial, ContentFinder<Texture2D>.Get("UI/TechLevels/Industrial") },
-            { TechLevel.Spacer, ContentFinder<Texture2D>.Get("UI/TechLevels/Spacer") },
-            { TechLevel.Ultra, ContentFinder<Texture2D>.Get("UI/TechLevels/Ultra") },
-            { TechLevel.Archotech, ContentFinder<Texture2D>.Get("UI/TechLevels/Archotech") }
+            { TechLevel.Undefined, ContentFinder<Texture2D>.Get("NodeResearch/TechLevels/AllTab") },
+            { TechLevel.Animal, ContentFinder<Texture2D>.Get("NodeResearch/TechLevels/Animal") },
+            { TechLevel.Neolithic, ContentFinder<Texture2D>.Get("NodeResearch/TechLevels/Neolithic") },
+            { TechLevel.Medieval, ContentFinder<Texture2D>.Get("NodeResearch/TechLevels/Medieval") },
+            { TechLevel.Industrial, ContentFinder<Texture2D>.Get("NodeResearch/TechLevels/Industrial") },
+            { TechLevel.Spacer, ContentFinder<Texture2D>.Get("NodeResearch/TechLevels/Spacer") },
+            { TechLevel.Ultra, ContentFinder<Texture2D>.Get("NodeResearch/TechLevels/Ultra") },
+            { TechLevel.Archotech, ContentFinder<Texture2D>.Get("NodeResearch/TechLevels/Archotech") }
         };
 
         static MainTabWindow_BetterResearch()
@@ -199,6 +200,11 @@ namespace BetterResearchMenu
         private const float ControlBtnSize = 24f;
         private const float ControlBtnGap = 8f;
         private const float ZoomThreshold = 0.1f;
+        private const float ZoomFalloffStart = 1f;
+        private const float HistoricalNodeScale = 0.75f;
+        private static Color ColorHistoricalBubble = new Color(0.42f, 0.44f, 0.5f, 0.7f);
+        private static Color ColorHistoricalIcon = new Color(0.5f, 0.52f, 0.58f, 0.85f);
+        private static Color ColorHistoricalLabel = new Color(0.62f, 0.64f, 0.7f, 0.85f);
         private const float HubPairRepulsion = 25f;
         private const float HubCenterWeight = 1.1f;
         private const float BaseCollisionBuffer = 20f;
@@ -226,6 +232,14 @@ namespace BetterResearchMenu
         private static Color ColorTechLevelTab = new ColorInt(29, 34, 38).ToColor;
         private static Color ColorTechLevelTabSelected = new ColorInt(89, 94, 98).ToColor;
         private static Color ColorLeftBarBackground = new ColorInt(73, 78, 96).ToColor;
+        private static Color ColorNodeStateSummary = new Color(1f, 1f, 1f, 0.42f);
+        private const int NodeStateSummaryFontSize = 7;
+        private static GUIStyle nodeStateSummaryStyle;
+        private const float NodeStateCountInterval = 0.5f;
+        private int nodesReadyToPop;
+        private int nodesSnoozed;
+        private int nodesLocked;
+        private float lastNodeStateCountTime = -99f;
         private float ThicknessFinished = 3f;
         private float ThicknessUnfinished = 2f;
         private const float MinEdgeThickness = 0.34f;
@@ -233,16 +247,191 @@ namespace BetterResearchMenu
         private const float QueueEntrySize = 36f;
         private const float QueuePad = 5f;
         private Rect queueStripRect;
+        private Rect queueHoverRect;
+        private bool queueExpanded;
+        private Rect queueCompactRect;
+        private Rect SearchResultsWindowRect => searchResultsRect.width <= 0f
+            ? default
+            : new Rect(searchResultsRect.x + graphRect.x, searchResultsRect.y + graphRect.y,
+                searchResultsRect.width, searchResultsRect.height);
+        private const float QueueExtensionWidth = 230f;
+        private const float QueueScrollSmoothing = 16f;
+        private const float QueueGroupIndent = 14f;
+        private static Color ColorQueueGroupTie = new ColorInt(120, 140, 175).ToColor;
+        private static Color ColorQueueGroupHeader = new ColorInt(150, 175, 215).ToColor;
+        private static Color ColorQueueCurrentRow = new ColorInt(74, 60, 28).ToColor;
+        private static Color ColorQueueCurrent = new ColorInt(255, 205, 92).ToColor;
+        private ResearchProjectDef lastAutoPoppedProj;
+
+        private const int GrabPulseMaxDepth = 5;
+        private const float GrabPulseHopDelay = 0.055f;
+        private const float GrabPulseEdgeTime = 0.30f;
+        private float grabPulseStart = -99f;
+        private readonly Dictionary<ResearchEdge, int> grabPulseDepth = new Dictionary<ResearchEdge, int>();
+        private readonly HashSet<ResearchEdge> grabPulseUpstream = new HashSet<ResearchEdge>();
+
+        private const float NodePopTime = 0.38f;
+        private readonly Dictionary<string, float> nodePopStart = new Dictionary<string, float>();
+
+        private const float PopPulseEdgeTime = 0.42f;
+        private readonly Dictionary<string, float> popPulseStart = new Dictionary<string, float>();
+
+        private const float CompletionRingTime = 0.95f;
+        private struct CompletionRing { public Vector2 pos; public float start; public Color color; }
+        private readonly List<CompletionRing> completionRings = new List<CompletionRing>();
+        private HashSet<string> juiceFinishedSeen;
+        private ResearchNode activeGlowNode;
+        private ResearchNode hoveredNodeLast;
+        private ResearchNode hoveredNodeFrame;
+        private float hoverLift;
+        private static Color ColorRingFinished = new Color(0.55f, 1f, 0.68f, 0.30f);
+        private static Color ColorRingStarted = new Color(1f, 0.80f, 0.36f, 0.28f);
+
+        private static bool Juice => BetterResearchMenuMod.settings.enableAnimations;
+
+        private float NodeHaloRadius(ResearchNode node) =>
+            node.state == NodeState.Expanded
+                ? GetExpandedNodeSize(node) * 0.62f
+                : NodeSizeMinimized * zoom * node.customScale * 0.72f;
+
+        private float NodeHoverScale(ResearchNode node) =>
+            Juice && node == hoveredNodeLast ? 1f + 0.055f * hoverLift : 1f;
+
+        private Vector2 cameraTarget;
+        private bool cameraEasing;
+        private const float CameraEaseRate = 12f;
+
+        private void StartGrabPulse(ResearchNode origin)
+        {
+            grabPulseDepth.Clear();
+            grabPulseUpstream.Clear();
+            if (origin == null || !Juice) return;
+
+            foreach (var edge in origin.nodeEdges)
+            {
+                if (edge.to != origin || edge.from.state == NodeState.Hidden) continue;
+                grabPulseDepth[edge] = 0;
+                grabPulseUpstream.Add(edge);
+            }
+
+            var reached = new HashSet<ResearchNode> { origin };
+            var frontier = new List<ResearchNode> { origin };
+            for (int d = 0; d < GrabPulseMaxDepth && frontier.Count > 0; d++)
+            {
+                var next = new List<ResearchNode>();
+                foreach (var node in frontier)
+                {
+                    foreach (var edge in node.nodeEdges)
+                    {
+                        if (edge.from != node) continue;
+                        var child = edge.to;
+                        if (child.state == NodeState.Hidden) continue;
+                        if (!grabPulseDepth.ContainsKey(edge)) grabPulseDepth[edge] = d;
+                        if (!reached.Add(child)) continue;
+                        next.Add(child);
+                    }
+                }
+                frontier = next;
+            }
+            grabPulseStart = Time.realtimeSinceStartup;
+        }
+
+        private float NodePopScale(ResearchNode node)
+        {
+            if (nodePopStart.Count == 0 || node.def == null || !Juice) return 1f;
+            if (!nodePopStart.TryGetValue(node.def.defName, out float start)) return 1f;
+            float t = (Time.realtimeSinceStartup - start) / NodePopTime;
+            if (t >= 1f || t < 0f) return 1f;
+            float ease = 1f - Mathf.Pow(1f - t, 3f);
+            return Mathf.Lerp(0.5f, 1f, ease) + Mathf.Sin(t * Mathf.PI * 2f) * 0.16f * (1f - t);
+        }
+
+        private void MarkNodePop(string defName)
+        {
+            if (defName == null) return;
+            nodePopStart[defName] = Time.realtimeSinceStartup;
+        }
+
+        private void PruneNodePops()
+        {
+            if (nodePopStart.Count == 0) return;
+            float now = Time.realtimeSinceStartup;
+            List<string> done = null;
+            foreach (var pair in nodePopStart)
+                if (now - pair.Value > NodePopTime) (done ??= new List<string>()).Add(pair.Key);
+            if (done == null) return;
+            foreach (var key in done) nodePopStart.Remove(key);
+        }
+
+        private void MarkPopPulse(string defName, float at)
+        {
+            if (defName == null || !Juice) return;
+            popPulseStart[defName] = at;
+        }
+
+        private void PrunePopPulses()
+        {
+            if (popPulseStart.Count == 0) return;
+            float now = Time.realtimeSinceStartup;
+            List<string> done = null;
+            foreach (var pair in popPulseStart)
+                if (now - pair.Value > PopPulseEdgeTime) (done ??= new List<string>()).Add(pair.Key);
+            if (done == null) return;
+            foreach (var key in done) popPulseStart.Remove(key);
+        }
+
+        private void EaseCameraTo(Vector2 target)
+        {
+            cameraTarget = target;
+            if (!Juice)
+            {
+                cameraOffset = target;
+                cameraEasing = false;
+                return;
+            }
+            cameraEasing = true;
+        }
+
+        private void SpawnCompletionRing(Vector2 worldPos, Color color)
+        {
+            if (!Juice) return;
+            if (completionRings.Count > 12) completionRings.RemoveAt(0);
+            completionRings.Add(new CompletionRing { pos = worldPos, start = Time.realtimeSinceStartup, color = color });
+        }
+
+        private void EaseCamera()
+        {
+            if (!cameraEasing) return;
+            cameraOffset = Vector2.Lerp(cameraOffset, cameraTarget,
+                1f - Mathf.Exp(-CameraEaseRate * Time.deltaTime));
+            if ((cameraOffset - cameraTarget).sqrMagnitude < 0.25f)
+            {
+                cameraOffset = cameraTarget;
+                cameraEasing = false;
+            }
+        }
+
         private int queueDragIndex = -1;
         private bool queueDragMoved;
         private float queueDragStartY;
         private float queueDragGrabOffset;
         private float physicsTemperature = 0f;
         private int fastForwardTicks = 0;
+        private int fastForwardTotal = 0;
+        private int fastForwardPerFrame = 400;
+        private bool fastForwardBanner = true;
         private const int LayoutMaxTicks = 5000;
-        private const int FastForwardTicksPerFrame = 30;
-        private const int FastForwardTotalTicks = 1800;
+        private const int FastForwardTicksPerFrame = 400;
+        private const int FastForwardTotalTicks = 8000;
+        private const int EraSwitchBurstTicks = 1200;
+        private const int EraSwitchBurstPerFrame = 40;
+        private const float EraSwitchBurstTemp = 60f;
+        private const float FastForwardTempDecay = 0.9992f;
+        private const int FastForwardMinTicks = 300;
+        private const int FastForwardQuietTicksNeeded = 120;
+        private int fastForwardQuietTicks = 0;
         private const float LayoutFrameBudgetMs = 5f;
+        private const float FastForwardFrameBudgetMs = 24f;
         private int layoutTicksRemaining = 0;
         private int layoutTicksDone = 0;
         private int layoutActiveCount = 0;
@@ -287,11 +476,28 @@ namespace BetterResearchMenu
         private Vector2 lastMousePos;
         private static Color currentBgColor = new ColorInt(15, 20, 26).ToColor;
         private static Dictionary<string, Vector2> cachedCameraOffsets = [];
-        private bool isFullscreen = false;
-        private bool autoOpenEnabled = false;
+        private bool isFullscreen
+        {
+            get => State.fullscreen;
+            set => State.fullscreen = value;
+        }
+        private bool autoOpenEnabled
+        {
+            get => BetterResearchMenuMod.settings.autoOpenEnabled;
+            set => BetterResearchMenuMod.settings.autoOpenEnabled = value;
+        }
         private float autoOpenTimer = 0f;
         private List<ResearchNode> currentSearchResults = new List<ResearchNode>();
         private int currentSearchIndex = 0;
+        private Vector2 searchResultsScroll = Vector2.zero;
+        private Rect searchResultsRect;
+        private const float SearchResultRowHeight = 26f;
+        private const int SearchResultsMaxVisible = 10;
+        private const float SearchResultsWidth = 250f;
+        private static Color ColorSearchResultsBg = new ColorInt(28, 29, 32).ToColor;
+        private static Color ColorSearchResultSelected = new ColorInt(70, 92, 68).ToColor;
+        private static Color ColorSearchResultHover = new ColorInt(58, 60, 66).ToColor;
+        private static Color ColorSearchResultCost = new ColorInt(150, 170, 200).ToColor;
 
         public static bool sessionInitialized = false;
 
@@ -321,7 +527,6 @@ namespace BetterResearchMenu
         private List<ResearchProjectDef> activeProjectsCache;
         private bool activeProjectsCacheDirty = true;
         private bool lastGodMode = false;
-        private Dictionary<string, NodeState> godModeStateSnapshot = null;
         private Dictionary<ResearchProjectDef, float> descHeightCache = new Dictionary<ResearchProjectDef, float>();
 
         private List<TechLevel> cachedErasWithProjects;
@@ -363,8 +568,16 @@ namespace BetterResearchMenu
             CurTab == DefsOf.Main &&
             BetterResearchMenuMod.settings.enableTechAdvancement;
 
+        private static bool PinRightPanel => BetterResearchMenuMod.settings.pinRightPanel;
+
+        private bool RightPanelHasContent =>
+            selectedNode != null && !selectedNode.isPhantom && !selectedNode.isGroupNode;
+
+        private bool RightPanelVisible => PinRightPanel || RightPanelHasContent;
+
         private string GetCacheKey(ResearchNode node) =>
             node.isGroupNode ? $"group_{node.groupNodeDef.defName}_{(int)currentEra}" :
+            node.isHistorical ? $"hist_{node.def.defName}_{(int)currentEra}" :
             node.isPhantom ? $"phantom_{(int)node.phantomEra}_{(int)currentEra}" : GetCacheKey(node.def);
 
         private string GetCacheKey(ResearchProjectDef def) => $"{def.defName}_{currentEra}";
@@ -387,7 +600,7 @@ namespace BetterResearchMenu
             return list;
         }
 
-        private static bool IsResearchLockedByDiscovery(ResearchProjectDef proj)
+        public static bool IsResearchLockedByDiscovery(ResearchProjectDef proj)
         {
             if (proj == null) return false;
             if (!discoveryReflectionInitialized)
@@ -409,7 +622,9 @@ namespace BetterResearchMenu
         }
 
         private static bool ShouldHideDiscoveryLockedNode(ResearchProjectDef proj) =>
-            !GodModeReveal && BetterResearchMenuMod.settings.hideDiscoveryLockedNodes && IsResearchLockedByDiscovery(proj);
+            !GodModeReveal && BetterResearchMenuMod.settings.hideDiscoveryLockedNodes
+            && !(BetterResearchMenuMod.settings.foundationsAlwaysVisible && proj.IsFoundation())
+            && IsResearchLockedByDiscovery(proj);
 
         private static bool ShouldObscureDiscoveryLockedNode(ResearchProjectDef proj) =>
             !GodModeReveal && BetterResearchMenuMod.settings.obscureDiscoveryLockedNodeDetails && IsResearchLockedByDiscovery(proj);
@@ -543,7 +758,10 @@ namespace BetterResearchMenu
         {
             if (node == null || node.isGroupNode || node.isPhantom) return;
             node.state = NodeState.Minimized;
+            MarkNodePop(node.def.defName);
             State.nodeStates[node.def.defName] = node.state;
+            State.snoozedNodes ??= new HashSet<string>();
+            State.snoozedNodes.Add(node.def.defName);
             node.RefreshRecollapsed();
             node.velocity = Vector2.zero;
 
@@ -555,15 +773,17 @@ namespace BetterResearchMenu
         {
             Startup.Collapse();
             base.PreOpen();
+            MigrateGodModeNodeStates();
             if (CurTab == null) CurTab = DefsOf.Main;
             lastCurTab = CurTab;
             if (!sessionInitialized)
             {
                 currentEra = TechLevel.Undefined;
                 sessionInitialized = true;
+                queueScroll = 0f;
+                queueScrollTarget = 0f;
                 nodes.Clear();
                 edges.Clear();
-                godModeStateSnapshot = null;
                 selectedNode = null;
                 selectedProject = null;
                 selectionLocked = false;
@@ -579,7 +799,9 @@ namespace BetterResearchMenu
                 quickSearchWidget.Reset();
                 lastSearchTypingTime = 0f;
                 searchPending = false;
-                prevPanelWidth = 0f;
+                prevPanelWidth = PinRightPanel ? RightPanelWidth : 0f;
+                prevBrowseWidth = 0f;
+                browseOpen = false;
                 physicsTemperature = 0f;
                 fastForwardTicks = 0;
                 zoom = 1f;
@@ -608,8 +830,17 @@ namespace BetterResearchMenu
         public void FastForwardPhysics(bool reinit = true)
         {
             if (reinit) InitPhysics(false);
-            physicsTemperature = Mathf.Max(physicsTemperature, 200f);
-            fastForwardTicks = FastForwardTotalTicks;
+            NudgePhysics(FastForwardTotalTicks, FastForwardTicksPerFrame, 200f);
+        }
+
+        private void NudgePhysics(int ticks, int perFrame, float temperature, bool showBanner = true)
+        {
+            physicsTemperature = Mathf.Max(physicsTemperature, temperature);
+            fastForwardTicks = ticks;
+            fastForwardTotal = ticks;
+            fastForwardPerFrame = perFrame;
+            fastForwardBanner = showBanner;
+            fastForwardQuietTicks = 0;
             layoutActiveCount = nodes.Count(n => n.state != NodeState.Hidden);
         }
 
@@ -632,7 +863,7 @@ namespace BetterResearchMenu
 
             foreach (var node in nodes)
             {
-                if (!node.isPhantom && node.cachedKey != null)
+                if ((!node.isPhantom || node.isHistorical) && node.cachedKey != null)
                 {
                     if (node.state == NodeState.Hidden)
                     {
@@ -647,6 +878,12 @@ namespace BetterResearchMenu
 
             nodes.Clear();
             edges.Clear();
+            phantomEdgeSet.Clear();
+            activeGlowNode = null;
+            queuedFloats.Clear();
+            queueTosses.Clear();
+            browseResults.Clear();
+            browseDirty = true;
 
             foreach (var def in DefDatabase<ResearchProjectDef>.AllDefsListForReading)
             {
@@ -659,7 +896,8 @@ namespace BetterResearchMenu
                     State.nodePositions.Remove(cacheKey);
                     continue;
                 }
-                if (!GodModeReveal && BetterResearchMenuMod.settings.restrictViewingFutureProjects && !def.IsFinished && !def.PrerequisitesCompleted)
+                if (!GodModeReveal && BetterResearchMenuMod.settings.restrictViewingFutureProjects && !def.IsFinished && !def.PrerequisitesCompleted
+                    && !(BetterResearchMenuMod.settings.foundationsAlwaysVisible && def.IsFoundation()))
                 {
                     State.nodePositions.Remove(cacheKey);
                     continue;
@@ -695,9 +933,10 @@ namespace BetterResearchMenu
                 {
                     Vector2 avgPos = Vector2.zero;
                     int count = 0;
-                    if (def.prerequisites != null)
+                    var seedPrereqs = EffectivePrereqs(def);
+                    if (seedPrereqs != null)
                     {
-                        foreach (var prereq in def.prerequisites)
+                        foreach (var prereq in seedPrereqs)
                         {
                             if (State.nodePositions.TryGetValue(GetCacheKey(prereq), out var pPos))
                             {
@@ -727,8 +966,10 @@ namespace BetterResearchMenu
 
             foreach (var node in nodes)
             {
-                if (node.isPhantom || node.def.prerequisites == null) continue;
-                foreach (var prereq in node.def.prerequisites)
+                if (node.isPhantom) continue;
+                var nodePrereqs = EffectivePrereqs(node.def);
+                if (nodePrereqs == null) continue;
+                foreach (var prereq in nodePrereqs)
                 {
                     var parentNode = nodes.FirstOrDefault(n => !n.isPhantom && n.def == prereq);
                     if (parentNode != null)
@@ -870,6 +1111,9 @@ namespace BetterResearchMenu
             {
                 phantomEdgeSet.Clear();
                 var phantomNodeByEra = new Dictionary<TechLevel, ResearchNode>();
+                var historicalNodeByDef = new Dictionary<ResearchProjectDef, ResearchNode>();
+                var historicalCountByEra = new Dictionary<TechLevel, int>();
+                bool showHistorical = BetterResearchMenuMod.settings.showHistoricalPrerequisites;
                 int nonPhantomCount = nodes.Count;
                 for (int pi = 0; pi < nonPhantomCount; pi++)
                 {
@@ -879,8 +1123,8 @@ namespace BetterResearchMenu
                     List<ResearchProjectDef> prereqs = null;
                     if (node.isGroupNode && node.groupNodeDef.prerequisites != null)
                         prereqs = node.groupNodeDef.prerequisites;
-                    else if (node.def != null && node.def.prerequisites != null)
-                        prereqs = node.def.prerequisites;
+                    else if (node.def != null)
+                        prereqs = EffectivePrereqs(node.def);
 
                     if (prereqs == null) continue;
 
@@ -910,21 +1154,52 @@ namespace BetterResearchMenu
                             phantom.nodeIndex = nodes.Count - 1;
                         }
 
-                        if (phantomEdgeSet.Add((phantom, node)))
+                        var parent = phantom;
+                        if (showHistorical)
                         {
-                            var edge = new ResearchEdge { from = phantom, to = node };
-                            edges.Add(edge);
-                            phantom.nodeEdges.Add(edge);
-                            node.nodeEdges.Add(edge);
-                            phantom.edgeCount++;
-                            phantom.childCount++;
-                            node.edgeCount++;
-                            phantom.connectedNodes.Add(node);
-                            node.connectedNodes.Add(phantom);
+                            if (!historicalNodeByDef.TryGetValue(prereq, out var historical))
+                            {
+                                historical = new ResearchNode
+                                {
+                                    def = prereq,
+                                    isPhantom = true,
+                                    isHistorical = true,
+                                    phantomEra = era,
+                                    state = NodeState.Minimized,
+                                    isFoundation = false,
+                                    isEmergence = false
+                                };
+                                historical.cachedKey = $"hist_{prereq.defName}_{(int)currentEra}";
+                                historical.isFinishedCache = prereq.IsFinished;
+                                historical.canStartNowCache = false;
+                                historical.isLockedCache = false;
+                                historical.matchesSearchCache = true;
+                                historical.cachedSearchTerms = new List<string> { prereq.label.ToLower() };
+                                historicalCountByEra.TryGetValue(era, out int ringIndex);
+                                historicalCountByEra[era] = ringIndex + 1;
+                                if (State.nodePositions.TryGetValue(historical.cachedKey, out var histPos))
+                                    historical.pos = histPos;
+                                else
+                                {
+                                    float ringAngle = ringIndex * 2.39996f;
+                                    float ringRadius = 110f + 30f * Mathf.Sqrt(ringIndex);
+                                    historical.pos = phantom.pos + new Vector2(Mathf.Cos(ringAngle) * ringRadius, Mathf.Sin(ringAngle) * ringRadius);
+                                }
+                                historical.drawPos = historical.pos;
+                                historicalNodeByDef[prereq] = historical;
+                                nodes.Add(historical);
+                                historical.nodeIndex = nodes.Count - 1;
+                                LinkPhantomEdge(phantom, historical);
+                            }
+                            parent = historical;
                         }
+
+                        LinkPhantomEdge(parent, node);
                     }
                 }
             }
+
+            LinkMissingPrerequisites();
 
             for (int i = 0; i < nodes.Count; i++) nodes[i].nodeIndex = i;
             adjacencyMatrixFlat = new bool[nodes.Count * nodes.Count];
@@ -941,6 +1216,7 @@ namespace BetterResearchMenu
             }
             RefreshExpandedChildCounts();
             AssignChildSlots();
+            AssignClusters();
 
             string layoutKey = $"{CurTab?.defName}_{(int)currentEra}_{(ResearchNode.DynamicScalingMode ? "dynamic" : "classic")}_v4";
             bool wasSeeded = State.seededLayoutKeys.Contains(layoutKey);
@@ -950,7 +1226,7 @@ namespace BetterResearchMenu
                 State.seededLayoutKeys.Add(layoutKey);
             }
 
-            var anchor = nodes.FirstOrDefault(n => n.isPhantom);
+            var anchor = nodes.FirstOrDefault(n => n.isPhantom && !n.isHistorical);
 
             if (anchor == null)
             {
@@ -995,6 +1271,7 @@ namespace BetterResearchMenu
 
         private void FitInitialCamera()
         {
+            cameraEasing = false;
             string key = $"{CurTab.defName}_{currentEra}_{GodModeReveal}";
             if (cachedCameraOffsets.TryGetValue(key, out var savedOffset))
             {
@@ -1099,8 +1376,6 @@ namespace BetterResearchMenu
                     int parentCount = 0;
                     foreach (var ce in child.nodeEdges)
                     {
-                        if (godModeStateSnapshot != null)
-                            if (ce.to != child) continue;
                         if (!placed.Contains(ce.from)) continue;
                         parentCentroid += ce.from.pos;
                         parentCount++;
@@ -1123,7 +1398,7 @@ namespace BetterResearchMenu
             }
 
             foreach (var node in nodes)
-                if (!node.isPhantom)
+                if (!node.isPhantom || node.isHistorical)
                     State.nodePositions[node.cachedKey] = node.pos;
         }
 
@@ -1172,40 +1447,47 @@ namespace BetterResearchMenu
             }
         }
 
-        private NodeState GetNodeState(ResearchProjectDef def)
+        private bool IsNormallyHidden(ResearchProjectDef def)
         {
-            if (!GodModeReveal)
+            if (def.IsHidden) return true;
+
+            if (BetterResearchMenuMod.settings.restrictViewingFutureTechLevels && def.techLevel > Faction.OfPlayer.def.techLevel)
+                return true;
+
+            if (BetterResearchMenuMod.settings.restrictViewingFutureProjects && !def.IsFinished && !def.PrerequisitesCompleted
+                && !(BetterResearchMenuMod.settings.foundationsAlwaysVisible && def.IsFoundation()))
+                return true;
+
+            if (ShouldHideDiscoveryLockedNode(def)) return true;
+
+            if (def.HasModExtension<EmergenceExtension>())
             {
-                if (def.IsHidden)
-                    return NodeState.Hidden;
-
-                if (BetterResearchMenuMod.settings.restrictViewingFutureTechLevels && def.techLevel > Faction.OfPlayer.def.techLevel)
-                    return NodeState.Hidden;
-
-                if (BetterResearchMenuMod.settings.restrictViewingFutureProjects && !def.IsFinished && !def.PrerequisitesCompleted)
-                    return NodeState.Hidden;
-
-                if (ShouldHideDiscoveryLockedNode(def))
-                    return NodeState.Hidden;
-
-                if (def.HasModExtension<EmergenceExtension>())
+                if (!BetterResearchMenuMod.settings.enableEmergence) return true;
+                if (BetterResearchMenuMod.settings.hideFinishedEmergenceNodes && def.IsFinished) return true;
+                if (def.techLevel < State.startingScenarioTechLevel) return true;
+                var ext = def.GetModExtension<EmergenceExtension>();
+                if (ext.targetLevel <= State.startingScenarioTechLevel) return true;
+                if (def.techLevel != currentEra && currentEra != TechLevel.Undefined) return true;
+                if (BetterResearchMenuMod.settings.advancementTiedTo == AdvancementType.EraCompletion)
                 {
-                    if (!BetterResearchMenuMod.settings.enableEmergence) return NodeState.Hidden;
-                    if (BetterResearchMenuMod.settings.hideFinishedEmergenceNodes && def.IsFinished) return NodeState.Hidden;
-                    if (def.techLevel < State.startingScenarioTechLevel) return NodeState.Hidden;
-                    var ext = def.GetModExtension<EmergenceExtension>();
-                    if (ext.targetLevel <= State.startingScenarioTechLevel) return NodeState.Hidden;
-                    if (def.techLevel != currentEra && currentEra != TechLevel.Undefined) return NodeState.Hidden;
-                    if (BetterResearchMenuMod.settings.advancementTiedTo == AdvancementType.EraCompletion)
-                    {
-                        var progress = GetAdvancementProgressRaw(def.techLevel, DefsOf.Main, out _, out _);
-                        if (progress < 1f) return NodeState.Hidden;
-                    }
+                    var progress = GetAdvancementProgressRaw(def.techLevel, DefsOf.Main, out _, out _);
+                    if (progress < 1f) return true;
                 }
             }
+            return false;
+        }
+
+        private NodeState GetNodeState(ResearchProjectDef def)
+        {
+            bool normallyHidden = IsNormallyHidden(def);
+            if (!GodModeReveal && normallyHidden)
+                return NodeState.Hidden;
 
             if (State.nodeStates.TryGetValue(def.defName, out var state))
                 return state;
+
+            if (normallyHidden)
+                return NodeState.Expanded;
 
             if (def.IsFinished)
             {
@@ -1255,7 +1537,7 @@ namespace BetterResearchMenu
             {
                 node.velocity = Vector2.zero;
                 node.drawPos = node.pos;
-                if (!node.isPhantom) State.nodePositions[node.cachedKey] = node.pos;
+                if (!node.isPhantom || node.isHistorical) State.nodePositions[node.cachedKey] = node.pos;
             }
             if (pendingCameraFit)
             {
@@ -1299,6 +1581,9 @@ namespace BetterResearchMenu
                         var toExpand = candidates.RandomElement();
                         toExpand.state = NodeState.Expanded;
                         State.nodeStates[toExpand.def.defName] = NodeState.Expanded;
+                        State.snoozedNodes?.Remove(toExpand.def.defName);
+                        MarkNodePop(toExpand.def.defName);
+                        MarkPopPulse(toExpand.def.defName, Time.realtimeSinceStartup);
                         physicsTemperature = Mathf.Max(physicsTemperature, 100f);
                         DefsOf.BRM_ExpandingNode.PlayOneShotOnCamera();
                     }
@@ -1368,7 +1653,7 @@ namespace BetterResearchMenu
             }
 
             bool isFastForwarding = fastForwardTicks > 0;
-            int ticksThisFrame = isFastForwarding ? Mathf.Min(FastForwardTicksPerFrame, fastForwardTicks) : 1;
+            int ticksThisFrame = isFastForwarding ? Mathf.Min(fastForwardPerFrame, fastForwardTicks) : 1;
 
             RefreshExpandedChildCounts();
             float scaleDt = isFastForwarding ? 1f : Time.deltaTime;
@@ -1383,14 +1668,17 @@ namespace BetterResearchMenu
                 PhysicsTick(0.02f, isFastForwarding);
                 if (!isFastForwarding) continue;
                 fastForwardTicks--;
-                if (budget.Elapsed.TotalMilliseconds >= LayoutFrameBudgetMs) break;
-            }
-
-            if (isFastForwarding && fastForwardTicks > 0)
-            {
-                int ticksDone = FastForwardTotalTicks - fastForwardTicks;
-                bool settled = layoutActiveCount > 0 && ticksDone > 150 && (velocitySum / layoutActiveCount) < 0.001f;
-                if (settled) fastForwardTicks = 0;
+                int ticksDone = fastForwardTotal - fastForwardTicks;
+                if (layoutActiveCount > 0 && (velocitySum / layoutActiveCount) < 0.001f) fastForwardQuietTicks++;
+                else fastForwardQuietTicks = 0;
+                bool annealedOut = physicsTemperature < 0.02f;
+                bool trulySettled = ticksDone > FastForwardMinTicks && fastForwardQuietTicks >= FastForwardQuietTicksNeeded;
+                if (annealedOut || trulySettled)
+                {
+                    fastForwardTicks = 0;
+                    break;
+                }
+                if (budget.Elapsed.TotalMilliseconds >= FastForwardFrameBudgetMs) break;
             }
 
             foreach (var node in nodes)
@@ -1413,30 +1701,36 @@ namespace BetterResearchMenu
             }
         }
 
+        private void MigrateGodModeNodeStates()
+        {
+            if (State.migratedGodModeStates) return;
+            State.migratedGodModeStates = true;
+            if (State.nodeStates == null || State.nodeStates.Count == 0) return;
+
+            var stale = new List<string>();
+            foreach (var pair in State.nodeStates)
+            {
+                if (pair.Value != NodeState.Expanded) continue;
+                var def = DefDatabase<ResearchProjectDef>.GetNamedSilentFail(pair.Key);
+                if (def == null) continue;
+                if (def.IsFinished || def.PrerequisitesCompleted) continue;
+                stale.Add(pair.Key);
+            }
+            if (stale.Count == 0) return;
+            foreach (var key in stale)
+            {
+                State.nodeStates.Remove(key);
+                State.expandedNodeOrder?.Remove(key);
+            }
+            if (Prefs.DevMode)
+                Log.Message($"[BRM] cleared {stale.Count} stale god-mode node states");
+        }
+
         private void OnGodModeChanged(bool godModeOn)
         {
-            bool anyChanged = false;
+            bool anyChanged = true;
 
-            if (godModeOn)
-            {
-                godModeStateSnapshot = new Dictionary<string, NodeState>(State.nodeStates);
-
-                foreach (var def in DefDatabase<ResearchProjectDef>.AllDefsListForReading)
-                {
-                    if (def.tab != CurTab) continue;
-                    bool wouldBeHidden =
-                        def.IsHidden ||
-                        (BetterResearchMenuMod.settings.restrictViewingFutureTechLevels && def.techLevel > Faction.OfPlayer.def.techLevel) ||
-                        (BetterResearchMenuMod.settings.restrictViewingFutureProjects && !def.IsFinished && !def.PrerequisitesCompleted) ||
-                        def.HasModExtension<EmergenceExtension>();
-                    if (wouldBeHidden)
-                    {
-                        State.nodeStates[def.defName] = NodeState.Expanded;
-                        anyChanged = true;
-                    }
-                }
-            }
-            else
+            if (!godModeOn)
             {
                 bool hasAccessToTab = true;
                 if (CurTab == DefsOf.Anomaly)
@@ -1467,27 +1761,6 @@ namespace BetterResearchMenu
                     selectedProject = null;
                     zoom = 1f;
                     anyChanged = true;
-                }
-
-                if (godModeStateSnapshot != null)
-                {
-                    foreach (var def in DefDatabase<ResearchProjectDef>.AllDefsListForReading)
-                    {
-                        if (def.tab != CurTab) continue;
-                        bool wouldBeHidden =
-                            def.IsHidden ||
-                            (BetterResearchMenuMod.settings.restrictViewingFutureTechLevels && def.techLevel > Faction.OfPlayer.def.techLevel) ||
-                            (BetterResearchMenuMod.settings.restrictViewingFutureProjects && !def.IsFinished && !def.PrerequisitesCompleted) ||
-                            def.HasModExtension<EmergenceExtension>();
-                        if (!wouldBeHidden) continue;
-
-                        if (godModeStateSnapshot.TryGetValue(def.defName, out var original))
-                            State.nodeStates[def.defName] = original;
-                        else
-                            State.nodeStates.Remove(def.defName);
-                        anyChanged = true;
-                    }
-                    godModeStateSnapshot = null;
                 }
             }
 
@@ -1612,7 +1885,7 @@ namespace BetterResearchMenu
         private float ComputeNodeForces(int ni)
         {
             var node = nodes[ni];
-            if (node.isDragging || isHiddenCache[ni] || node.isPhantom || node.isAnchor)
+            if (node.isDragging || isHiddenCache[ni] || (node.isPhantom && !node.isHistorical) || node.isAnchor)
             {
                 node.velocity = Vector2.zero;
                 return 0f;
@@ -1653,7 +1926,8 @@ namespace BetterResearchMenu
                 if (toCollapsed) attMul = 30f;
                 else if (fromCollapsed) attMul = 6f;
 
-                float mul = (dist / k_att) * attMul * tickContForce;
+                float slack = ClusterEdgeSlack(ni, oi);
+                float mul = (dist / k_att) * attMul * tickContForce * slack;
                 attX += dx * mul;
                 attY += dy * mul;
 
@@ -1674,7 +1948,7 @@ namespace BetterResearchMenu
 
                 float desiredChildX = px + radialX * desiredLength;
                 float desiredChildY = py + radialY * desiredLength;
-                float branchMul = 0.9f * tickContForce;
+                float branchMul = 0.9f * tickContForce * slack;
 
                 if (node == child)
                 {
@@ -1703,6 +1977,8 @@ namespace BetterResearchMenu
 
             float cx = -nx * centerForceFactor;
             float cy = -ny * centerForceFactor;
+
+            ApplyClusterForce(ni, nx, ny, ref cx, ref cy);
 
             float outwardPushFactor = 1f - hubFactorCache[ni];
             if (parentCountCache[ni] > 0 && outwardPushFactor > 0f)
@@ -1874,6 +2150,8 @@ namespace BetterResearchMenu
                 invMassCache[i] = 1f / n.cachedMass;
             }
 
+            PrepareClusterForces(nodeCount);
+
             EnsureRepulsionBuffers(nodeCount);
             tickPartitions = nodeCount >= ParallelNodeThreshold
                 ? Mathf.Clamp(Environment.ProcessorCount, 1, MaxRepulsionPartitions)
@@ -1925,7 +2203,7 @@ namespace BetterResearchMenu
                 node.pos.y += node.velocity.y * dt * 8f;
             }
 
-            if (ignoreSettings) physicsTemperature *= 0.995f;
+            if (ignoreSettings) physicsTemperature *= FastForwardTempDecay;
             else
             {
                 physicsTemperature *= 0.98f;
@@ -1960,9 +2238,190 @@ namespace BetterResearchMenu
         private bool tickIgnoreSettings;
         private HashSet<(ResearchNode, ResearchNode)> phantomEdgeSet = new HashSet<(ResearchNode, ResearchNode)>();
 
+        public static List<ResearchProjectDef> EffectivePrereqs(ResearchProjectDef def)
+        {
+            if (def == null) return null;
+            if (def.hiddenPrerequisites.NullOrEmpty()) return def.prerequisites;
+            if (def.prerequisites.NullOrEmpty()) return def.hiddenPrerequisites;
+            var merged = new List<ResearchProjectDef>(def.prerequisites);
+            for (int i = 0; i < def.hiddenPrerequisites.Count; i++)
+            {
+                var hp = def.hiddenPrerequisites[i];
+                if (hp != null && !merged.Contains(hp)) merged.Add(hp);
+            }
+            return merged;
+        }
+
+        private void LinkMissingPrerequisites()
+        {
+            var realByDef = new Dictionary<ResearchProjectDef, ResearchNode>();
+            var stubByDef = new Dictionary<ResearchProjectDef, ResearchNode>();
+            for (int i = 0; i < nodes.Count; i++)
+            {
+                var n = nodes[i];
+                if (n.isGroupNode || n.def == null) continue;
+                if (!n.isPhantom) realByDef[n.def] = n;
+                else if (n.isHistorical) stubByDef[n.def] = n;
+            }
+
+            bool eraPassRan = CurTab == DefsOf.Main && currentEra != TechLevel.Undefined;
+            bool showStubs = BetterResearchMenuMod.settings.showHistoricalPrerequisites;
+            List<string> unresolved = Prefs.DevMode ? new List<string>() : null;
+            int stubsAdded = 0;
+            int realCount = nodes.Count;
+
+            for (int i = 0; i < realCount; i++)
+            {
+                var node = nodes[i];
+                if (node.isPhantom || node.isGroupNode || node.def == null) continue;
+                var prereqs = EffectivePrereqs(node.def);
+                if (prereqs == null) continue;
+
+                foreach (var prereq in prereqs)
+                {
+                    if (prereq == null) continue;
+
+                    if (realByDef.TryGetValue(prereq, out var existing))
+                    {
+                        if (existing.state == NodeState.Hidden)
+                            unresolved?.Add(node.def.defName + " <- " + prereq.defName + " (parent hidden)");
+                        else if (!node.connectedNodes.Contains(existing))
+                        {
+                            LinkRealEdge(existing, node);
+                            unresolved?.Add(node.def.defName + " <- " + prereq.defName + " (edge repaired)");
+                        }
+                        continue;
+                    }
+                    if (eraPassRan && prereq.techLevel != currentEra && prereq.techLevel != TechLevel.Undefined) continue;
+
+                    if (!GodModeReveal && IsNormallyHidden(prereq))
+                    {
+                        unresolved?.Add(node.def.defName + " <- " + prereq.defName + " (parent suppressed)");
+                        continue;
+                    }
+                    if (!showStubs)
+                    {
+                        unresolved?.Add(node.def.defName + " <- " + prereq.defName + " (stubs off)");
+                        continue;
+                    }
+
+                    if (!stubByDef.TryGetValue(prereq, out var stub))
+                    {
+                        stub = CreateHistoricalStub(prereq, node);
+                        stubByDef[prereq] = stub;
+                        stubsAdded++;
+                        unresolved?.Add(node.def.defName + " <- " + prereq.defName
+                            + " (stub added, prereq tab " + (prereq.tab?.defName ?? "null") + ")");
+                    }
+                    LinkPhantomEdge(stub, node);
+                }
+            }
+
+            if (unresolved == null) return;
+
+            int unlinked = 0;
+            int farParent = 0;
+            var examples = new List<string>();
+            for (int i = 0; i < realCount; i++)
+            {
+                var node = nodes[i];
+                if (node.isPhantom || node.isGroupNode || node.def == null) continue;
+                var checkPrereqs = EffectivePrereqs(node.def);
+                if (checkPrereqs.NullOrEmpty()) continue;
+
+                float nearest = -1f;
+                for (int e = 0; e < node.nodeEdges.Count; e++)
+                {
+                    var edge = node.nodeEdges[e];
+                    if (edge.isGroupEdge || edge.to != node || edge.from.state == NodeState.Hidden) continue;
+                    float d = (edge.from.pos - node.pos).magnitude;
+                    if (nearest < 0f || d < nearest) nearest = d;
+                }
+
+                if (nearest < 0f)
+                {
+                    unlinked++;
+                    if (examples.Count < 15)
+                        examples.Add(node.def.defName + ": no visible parent (prereqs "
+                            + string.Join(",", checkPrereqs.Select(x => x.defName)) + ")");
+                }
+                else if (nearest > 1500f)
+                {
+                    farParent++;
+                    if (examples.Count < 15)
+                        examples.Add(node.def.defName + ": nearest parent " + nearest.ToString("F0") + " units away");
+                }
+            }
+
+            Log.Message("[BetterResearchMenu] graph tab=" + (CurTab?.defName ?? "null") + " era=" + currentEra
+                + " nodes=" + nodes.Count + " edges=" + edges.Count + " stubsAdded=" + stubsAdded
+                + " noVisibleParent=" + unlinked + " farParent=" + farParent
+                + " godReveal=" + GodModeReveal + " physics=" + BetterResearchMenuMod.settings.physicsEnabled
+                + (unresolved.Count > 0 ? "\n  " + string.Join("\n  ", unresolved.Take(15)) : "")
+                + (examples.Count > 0 ? "\n  " + string.Join("\n  ", examples) : ""));
+        }
+
+        private void LinkRealEdge(ResearchNode parentNode, ResearchNode node)
+        {
+            var edge = new ResearchEdge { from = parentNode, to = node };
+            edges.Add(edge);
+            parentNode.nodeEdges.Add(edge);
+            node.nodeEdges.Add(edge);
+            parentNode.edgeCount++;
+            parentNode.childCount++;
+            node.edgeCount++;
+            parentNode.connectedNodes.Add(node);
+            node.connectedNodes.Add(parentNode);
+        }
+
+        private ResearchNode CreateHistoricalStub(ResearchProjectDef prereq, ResearchNode child)
+        {
+            var stub = new ResearchNode
+            {
+                def = prereq,
+                isPhantom = true,
+                isHistorical = true,
+                phantomEra = prereq.techLevel,
+                state = NodeState.Minimized,
+                isFoundation = false,
+                isEmergence = false
+            };
+            stub.cachedKey = $"hist_{prereq.defName}_{(int)currentEra}";
+            stub.isFinishedCache = prereq.IsFinished;
+            stub.canStartNowCache = false;
+            stub.isLockedCache = false;
+            stub.matchesSearchCache = true;
+            stub.cachedSearchTerms = new List<string> { prereq.label.ToLower() };
+
+            if (State.nodePositions.TryGetValue(stub.cachedKey, out var saved)) stub.pos = saved;
+            else
+            {
+                float angle = StableAngle(stub.cachedKey);
+                stub.pos = child.pos + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * 130f;
+            }
+            stub.drawPos = stub.pos;
+            nodes.Add(stub);
+            stub.nodeIndex = nodes.Count - 1;
+            return stub;
+        }
+
+        private void LinkPhantomEdge(ResearchNode from, ResearchNode to)
+        {
+            if (!phantomEdgeSet.Add((from, to))) return;
+            var edge = new ResearchEdge { from = from, to = to };
+            edges.Add(edge);
+            from.nodeEdges.Add(edge);
+            to.nodeEdges.Add(edge);
+            from.edgeCount++;
+            from.childCount++;
+            to.edgeCount++;
+            from.connectedNodes.Add(to);
+            to.connectedNodes.Add(from);
+        }
+
         private Vector2 ComputeCentroidOffset()
         {
-            var visible = nodes.Where(n => !n.isPhantom && n.state != NodeState.Hidden).ToList();
+            var visible = nodes.Where(n => (!n.isPhantom || n.isHistorical) && n.state != NodeState.Hidden).ToList();
             if (visible.Count == 0) return Vector2.zero;
             float cx = 0f, cy = 0f;
             for (int i = 0; i < visible.Count; i++) { cx += visible[i].pos.x; cy += visible[i].pos.y; }
@@ -1972,6 +2431,7 @@ namespace BetterResearchMenu
         private void UpdateCustomSearch()
         {
             currentSearchResults.Clear();
+            searchResultsScroll = Vector2.zero;
             var filterText = quickSearchWidget.filter.Text;
             if (string.IsNullOrEmpty(filterText))
             {
@@ -2016,53 +2476,182 @@ namespace BetterResearchMenu
             }
         }
 
-        private void CenterOnSearchResult()
+        private void CenterOnSearchResult(bool scrollIntoView = true)
         {
             if (currentSearchResults.Count == 0) return;
+            if (scrollIntoView) ScrollSearchResultIntoView();
             var targetNode = currentSearchResults[currentSearchIndex];
             selectedNode = targetNode;
             selectedProject = (targetNode.isGroupNode || targetNode.isPhantom) ? null : targetNode.def;
-            cameraOffset = -targetNode.pos;
-            cachedCameraOffsets[$"{CurTab.defName}_{currentEra}_{GodModeReveal}"] = cameraOffset;
+            EaseCameraTo(-targetNode.pos);
+            cachedCameraOffsets[$"{CurTab.defName}_{currentEra}_{GodModeReveal}"] = cameraTarget;
+        }
+
+        private void ScrollSearchResultIntoView()
+        {
+            float maxScroll = Mathf.Max(0f, currentSearchResults.Count * SearchResultRowHeight - SearchResultsMaxVisible * SearchResultRowHeight);
+            float target = currentSearchIndex * SearchResultRowHeight - (SearchResultsMaxVisible - 1) * SearchResultRowHeight * 0.5f;
+            searchResultsScroll.y = Mathf.Clamp(target, 0f, maxScroll);
+        }
+
+        private Rect ComputeSearchResultsRect(Rect searchBarRect)
+        {
+            if (!quickSearchWidget.filter.Active || currentSearchResults.Count == 0) return default;
+            int shown = Mathf.Min(currentSearchResults.Count, SearchResultsMaxVisible);
+            return new Rect(searchBarRect.xMax - SearchResultsWidth, searchBarRect.yMax + 2f, SearchResultsWidth, shown * SearchResultRowHeight + 4f);
+        }
+
+        private void DrawResultRow(Rect rowRect, ResearchNode node, bool selected, List<ResearchProjectDef> activeProjects)
+        {
+            if (selected) Widgets.DrawBoxSolid(rowRect, ColorSearchResultSelected);
+            else if (Mouse.IsOver(rowRect)) Widgets.DrawBoxSolid(rowRect, ColorSearchResultHover);
+
+            var iconRect = new Rect(rowRect.x + 2f, rowRect.y + 2f, SearchResultRowHeight - 4f, SearchResultRowHeight - 4f);
+            DrawBubble(iconRect, node.def, 3f, activeProjects, square: node.DrawAsSquare);
+
+            var costRect = new Rect(rowRect.xMax - 46f, rowRect.y, 44f, rowRect.height);
+            Text.Anchor = TextAnchor.MiddleRight;
+            Text.Font = GameFont.Tiny;
+            GUI.color = ColorSearchResultCost;
+            Widgets.Label(costRect, node.def.Cost.ToString("F0"));
+            GUI.color = Color.white;
+
+            bool rowIsCurrent = Find.ResearchManager?.currentProj == node.def;
+            int rowQueueIndex = rowIsCurrent ? -1 : ResearchQueue.DefNames.IndexOf(node.def.defName);
+            float badgeWidth = rowIsCurrent || rowQueueIndex >= 0 ? 22f : 0f;
+            if (badgeWidth > 0f)
+            {
+                var badgeRect = new Rect(costRect.x - badgeWidth, rowRect.y, badgeWidth, rowRect.height);
+                Text.Anchor = TextAnchor.MiddleRight;
+                Text.Font = GameFont.Tiny;
+                GUI.color = rowIsCurrent ? ColorQueueCurrent : ColorQueuedBadge;
+                Widgets.Label(badgeRect, rowIsCurrent ? "\u25b6" : (rowQueueIndex + 1).ToString());
+                GUI.color = Color.white;
+            }
+
+            var labelRect = new Rect(iconRect.xMax + 5f, rowRect.y, costRect.x - badgeWidth - iconRect.xMax - 8f, rowRect.height);
+            Text.Anchor = TextAnchor.MiddleLeft;
+            Text.Font = GameFont.Small;
+            if (node.isFinishedCache) GUI.color = ColorEdgeFinished;
+            Widgets.Label(labelRect, ((string)node.def.LabelCap).Truncate(labelRect.width));
+            GUI.color = Color.white;
+
+            TooltipHandler.TipRegion(rowRect, new TipSignal(
+                () => "BRM_ResultRowTip".Translate(node.def.LabelCap), node.def.GetHashCode() ^ 0x5B12));
+        }
+
+        private bool ResultRowModifierAction(ResearchNode node)
+        {
+            if (node?.def == null) return false;
+            if (IsResearchNowModifier())
+            {
+                if (node.isEmergence) return false;
+                TryResearchNow(node.def);
+                return true;
+            }
+            if (!Event.current.shift) return false;
+            ToggleQueueEntry(node.def);
+            return true;
+        }
+
+        private void DrawSearchResults(Rect rect)
+        {
+            Widgets.DrawBoxSolid(rect, ColorSearchResultsBg);
+            Widgets.DrawBox(rect, 1);
+
+            var inner = rect.ContractedBy(2f);
+            int count = currentSearchResults.Count;
+            float contentHeight = count * SearchResultRowHeight;
+            bool needsScroll = contentHeight > inner.height;
+            var viewRect = new Rect(0f, 0f, inner.width - (needsScroll ? 16f : 0f), contentHeight);
+            var activeProjects = GetActiveProjectsCached(CurTab);
+
+            Widgets.BeginScrollView(inner, ref searchResultsScroll, viewRect);
+            for (int i = 0; i < count; i++)
+            {
+                var node = currentSearchResults[i];
+                var rowRect = new Rect(0f, i * SearchResultRowHeight, viewRect.width, SearchResultRowHeight);
+                DrawResultRow(rowRect, node, i == currentSearchIndex, activeProjects);
+
+                if (Widgets.ButtonInvisible(rowRect))
+                {
+                    if (ResultRowModifierAction(node)) continue;
+                    currentSearchIndex = i;
+                    CenterOnSearchResult(false);
+                    selectionLocked = true;
+                    SoundDefOf.Click.PlayOneShotOnCamera();
+                }
+            }
+            Text.Anchor = TextAnchor.UpperLeft;
+            Text.Font = GameFont.Small;
+            Widgets.EndScrollView();
         }
 
         public override void DoWindowContents(Rect inRect)
         {
             activeProjectsCacheDirty = true;
 
-            var targetBgColor = CurTab == DefsOf.Anomaly ? ColorAnomalyBackground : CurTab == DefsOf.VGE_Gravtech ? ColorVGEBackground : ColorGraphBackground;
             GUI.color = currentBgColor;
             GUI.DrawTexture(inRect, texGradient);
             GUI.color = Color.white;
 
-            var panelWidth = (selectedNode != null && !selectedNode.isPhantom && !selectedNode.isGroupNode) ? RightPanelWidth : 0f;
+            float browseShift = LayoutBrowse(inRect);
+            if (prevBrowseWidth != browseShift)
+            {
+                cameraOffset.x -= (browseShift - prevBrowseWidth) / 2f / zoom;
+                prevBrowseWidth = browseShift;
+            }
+
+            var panelWidth = RightPanelVisible ? RightPanelWidth : 0f;
             if (prevPanelWidth != panelWidth)
             {
                 cameraOffset.x += (panelWidth - prevPanelWidth) / 2f / zoom;
                 prevPanelWidth = panelWidth;
             }
-            graphRect = new Rect(0f, TopBarHeight, inRect.width - panelWidth, inRect.height - TopBarHeight - BottomBarHeight);
+            graphRect = new Rect(browseShift, TopBarHeight, inRect.width - panelWidth - browseShift, inRect.height - TopBarHeight - BottomBarHeight);
 
-            float leftBarShift = LeftBarVisible ? 45f : 5f;
+            float leftBarShift = LeftBarVisible && browseShift <= 0f ? 45f : 5f;
 
             var controlAreaRect = new Rect(leftBarShift + 5f, graphRect.height - 145f, 250f, 160f);
             float searchBarWidth = 200f;
             float searchBarHeight = 24f;
             var searchBarRect = new Rect(graphRect.width - searchBarWidth - 34f, 4f, searchBarWidth, searchBarHeight);
             var searchAreaExcl = new Rect(searchBarRect.x - 70f, searchBarRect.y, searchBarWidth + 104f, searchBarHeight);
-            var pivot = new Vector2(graphRect.width / 2f, (inRect.height - TopBarHeight - 40f) / 2f);
+            searchResultsRect = ComputeSearchResultsRect(searchBarRect);
+            var pivot = graphPivot = GraphPivot(graphRect, inRect);
 
             var panelRect = new Rect(inRect.width - RightPanelWidth, TopBarHeight, RightPanelWidth, graphRect.height);
 
+            ResearchQueueGroups.Sync();
+            var activeProj = Find.ResearchManager?.currentProj;
+            if (activeProj != lastAutoPoppedProj)
+            {
+                lastAutoPoppedProj = activeProj;
+                TryPopOpenGroupChild(activeProj);
+                if (activeProj != null)
+                {
+                    var startedNode = nodes.FirstOrDefault(n => !n.isPhantom && !n.isGroupNode && n.def == activeProj);
+                    if (startedNode != null && startedNode.state != NodeState.Hidden)
+                        SpawnCompletionRing(startedNode.drawPos, ColorRingStarted);
+                }
+            }
             var queueProjects = ResearchQueue.Projects();
-            queueStripRect = GetQueueStripRect(inRect, queueProjects.Count, panelWidth);
+            BuildQueueRows(queueProjects);
+            queueCompactRect = GetQueueStripRect(inRect, queueRows.Count, panelWidth);
+            queueHoverRect = GetQueueHoverRect(queueCompactRect);
+            var searchOverlay = SearchResultsWindowRect;
+            bool searchCoversMouse = searchOverlay.width > 0f && searchOverlay.Contains(Event.current.mousePosition);
+            queueExpanded = queueCompactRect.width > 0f && !searchCoversMouse &&
+                (queueCompactRect.Contains(Event.current.mousePosition) ||
+                 (queueExpanded && queueHoverRect.Contains(Event.current.mousePosition)));
+            queueStripRect = queueExpanded ? queueHoverRect : queueCompactRect;
 
             HandleInputs(graphRect, controlAreaRect, panelRect, searchAreaExcl, inRect, queueStripRect);
 
             var mousePos = Event.current.mousePosition;
             var localMousePos = mousePos - new Vector2(graphRect.x, graphRect.y);
 
-            bool mouseInPanel = selectedNode != null && panelRect.Contains(Event.current.mousePosition);
+            bool mouseInPanel = (PinRightPanel || selectedNode != null) && panelRect.Contains(Event.current.mousePosition);
             bool mouseOverQueue = queueStripRect.width > 0f && queueStripRect.Contains(mousePos);
             bool mouseOverLeftBar = LeftBarVisible && new Rect(0f, TopBarHeight, 55f, inRect.height - TopBarHeight - BottomBarHeight).Contains(mousePos);
             bool mouseOverAdvance = false;
@@ -2072,7 +2661,9 @@ namespace BetterResearchMenu
                 if (advanceBtnRect.Contains(mousePos)) mouseOverAdvance = true;
             }
 
-            if (!mouseInPanel && !mouseOverQueue && !mouseOverLeftBar && !mouseOverAdvance && !controlAreaRect.Contains(localMousePos) && !searchAreaExcl.Contains(localMousePos) && graphRect.Contains(mousePos))
+            bool mouseOverSearchResults = searchResultsRect.width > 0f && searchResultsRect.Contains(localMousePos);
+            bool mouseOverBrowse = browseExclRect.width > 0f && browseExclRect.Contains(mousePos);
+            if (!mouseInPanel && !mouseOverQueue && !mouseOverLeftBar && !mouseOverAdvance && !mouseOverSearchResults && !mouseOverBrowse && !controlAreaRect.Contains(localMousePos) && !searchAreaExcl.Contains(localMousePos) && graphRect.Contains(mousePos))
             {
                 ResearchNode hoveredNode = null;
                 for (var i = nodes.Count - 1; i >= 0; i--)
@@ -2108,6 +2699,8 @@ namespace BetterResearchMenu
                     }
                 }
 
+                hoveredNodeFrame = hoveredNode;
+
                 if (!selectionLocked && hoveredNode != null && !isPanning && !wasDraggingNode)
                 {
                     if (!IsMysteryNode(hoveredNode) || BetterResearchMenuMod.settings.revealMysteryNodeOnHover)
@@ -2121,7 +2714,11 @@ namespace BetterResearchMenu
                 {
                     if (hoveredNode != null && Event.current.button != 2)
                     {
-                        if (Event.current.button == 0 && Event.current.shift && !hoveredNode.isGroupNode && !hoveredNode.isPhantom)
+                        if (IsResearchNowModifier() && !hoveredNode.isGroupNode && !hoveredNode.isPhantom && !hoveredNode.isEmergence)
+                        {
+                            TryResearchNow(hoveredNode.def);
+                        }
+                        else if (Event.current.button == 0 && Event.current.shift && !hoveredNode.isGroupNode && !hoveredNode.isPhantom)
                         {
                             ToggleQueueEntry(hoveredNode.def);
                         }
@@ -2131,11 +2728,16 @@ namespace BetterResearchMenu
                             selectedProject = (hoveredNode.isGroupNode || hoveredNode.isPhantom) ? null : hoveredNode.def;
 
                             hoveredNode.isDragging = true;
+                            StartGrabPulse(hoveredNode);
                             wasDraggingNode = true;
                             hasSignificantDrag = false;
                             dragStartMousePos = localMousePos;
                             var worldMousePos = ((localMousePos - pivot) / zoom) - cameraOffset;
                             dragOffset = hoveredNode.pos - worldMousePos;
+                        }
+                        else if (Event.current.button == 1 && Event.current.shift && !hoveredNode.isGroupNode && !hoveredNode.isPhantom)
+                        {
+                            TryFollowProject(hoveredNode.def);
                         }
                         else if (Event.current.button == 1)
                         {
@@ -2177,6 +2779,9 @@ namespace BetterResearchMenu
                             {
                                 selectedNode.state = NodeState.Expanded;
                                 State.nodeStates[selectedNode.def.defName] = selectedNode.state;
+                                State.snoozedNodes?.Remove(selectedNode.def.defName);
+                                MarkNodePop(selectedNode.def.defName);
+                                MarkPopPulse(selectedNode.def.defName, Time.realtimeSinceStartup);
                                 selectedNode.RefreshRecollapsed();
 
                                 if (BetterResearchMenuMod.settings.maxExpandedNodes > 0)
@@ -2267,6 +2872,17 @@ namespace BetterResearchMenu
                 }
             }
 
+            EaseCamera();
+            PruneNodePops();
+            PrunePopPulses();
+            if (hoveredNodeFrame != hoveredNodeLast)
+            {
+                hoveredNodeLast = hoveredNodeFrame;
+                hoverLift = 0f;
+            }
+            hoveredNodeFrame = null;
+            hoverLift = Mathf.Lerp(hoverLift, 1f, 1f - Mathf.Exp(-14f * Time.deltaTime));
+
             Widgets.BeginGroup(graphRect);
 
             Vector2 WorldToScreen(Vector2 worldPos)
@@ -2274,8 +2890,19 @@ namespace BetterResearchMenu
                 return (worldPos + cameraOffset) * zoom + pivot;
             }
 
+            DrawGroupClouds(cameraOffset, zoom, pivot, graphRect);
+
             var viewPort = new Rect(-200f, -200f, graphRect.width + 400f, graphRect.height + 400f);
             var activeProjects = GetActiveProjectsCached(CurTab);
+            float pulseLifetime = GrabPulseMaxDepth * GrabPulseHopDelay + GrabPulseEdgeTime;
+            float pulseAge = grabPulseDepth.Count == 0 ? -1f : Time.realtimeSinceStartup - grabPulseStart;
+            if (pulseAge > pulseLifetime)
+            {
+                grabPulseDepth.Clear();
+                grabPulseUpstream.Clear();
+                pulseAge = -1f;
+            }
+            var activeFlowTarget = Juice ? Find.ResearchManager?.currentProj : null;
             foreach (var edge in edges)
             {
                 if (edge.from.state == NodeState.Hidden || edge.to.state == NodeState.Hidden)
@@ -2291,7 +2918,7 @@ namespace BetterResearchMenu
                 }
                 else
                 {
-                    var isFinished = !edge.from.isPhantom && edge.from.isFinishedCache;
+                    var isFinished = edge.from.def != null && edge.from.isFinishedCache;
                     edgeColor = isFinished ? ColorEdgeFinished : ColorEdgeUnfinished;
                     edgeThickness = Mathf.Max(MinEdgeThickness, (isFinished ? ThicknessFinished : ThicknessUnfinished) * zoom);
                 }
@@ -2302,7 +2929,99 @@ namespace BetterResearchMenu
                 if (!viewPort.Overlaps(edgeBounds)) continue;
 
                 Widgets.DrawLine(fromPos, toPos, edgeColor, edgeThickness);
+
+                if (pulseAge >= 0f && pulseAge <= pulseLifetime &&
+                    grabPulseDepth.TryGetValue(edge, out int pulseHop))
+                {
+                    float local = pulseAge - pulseHop * GrabPulseHopDelay;
+                    if (local >= 0f && local <= GrabPulseEdgeTime)
+                    {
+                        float t = local / GrabPulseEdgeTime;
+                        float fade = 1f - t;
+                        bool upstream = grabPulseUpstream.Contains(edge);
+                        Vector2 beamFrom = upstream ? toPos : fromPos;
+                        Vector2 beamTo = upstream ? fromPos : toPos;
+                        Widgets.DrawLine(fromPos, toPos, new Color(0.72f, 0.90f, 1f, 0.30f * fade), edgeThickness + 1.2f * zoom);
+                        float head = Mathf.Clamp01(t);
+                        float tail = Mathf.Max(0f, head - 0.30f);
+                        Widgets.DrawLine(Vector2.Lerp(beamFrom, beamTo, tail), Vector2.Lerp(beamFrom, beamTo, head),
+                            new Color(0.88f, 0.97f, 1f, 0.95f * fade), edgeThickness + 2.2f * zoom);
+                    }
+                }
+
+                if (popPulseStart.Count > 0 && !edge.to.isPhantom && edge.to.def != null &&
+                    popPulseStart.TryGetValue(edge.to.def.defName, out float popStart))
+                {
+                    float local = Time.realtimeSinceStartup - popStart;
+                    if (local >= 0f && local <= PopPulseEdgeTime)
+                    {
+                        float t = local / PopPulseEdgeTime;
+                        float fade = 1f - t * t;
+                        float head = 1f - Mathf.Pow(1f - t, 2f);
+                        float tail = Mathf.Max(0f, head - 0.34f);
+                        Widgets.DrawLine(fromPos, toPos, new Color(0.78f, 0.93f, 1f, 0.26f * fade), edgeThickness + 1.4f * zoom);
+                        Widgets.DrawLine(Vector2.Lerp(fromPos, toPos, tail), Vector2.Lerp(fromPos, toPos, head),
+                            new Color(0.92f, 0.98f, 1f, 0.95f * fade), edgeThickness + 2.4f * zoom);
+                    }
+                }
+
+                if (activeFlowTarget != null && !edge.isGroupEdge && edge.to.def == activeFlowTarget)
+                {
+                    float t = Mathf.Repeat(Time.realtimeSinceStartup * 0.6f, 1f);
+                    float head = t;
+                    float tail = Mathf.Max(0f, head - 0.22f);
+                    Widgets.DrawLine(Vector2.Lerp(fromPos, toPos, tail), Vector2.Lerp(fromPos, toPos, head),
+                        new Color(1f, 0.82f, 0.38f, 0.75f * (1f - Mathf.Abs(t * 2f - 1f))),
+                        edgeThickness + 1.6f * zoom);
+                }
             }
+
+            for (int i = completionRings.Count - 1; i >= 0; i--)
+            {
+                float age = Time.realtimeSinceStartup - completionRings[i].start;
+                if (age > CompletionRingTime) { completionRings.RemoveAt(i); continue; }
+                Vector2 ringCenter = WorldToScreen(completionRings[i].pos);
+                for (int wave = 0; wave < 2; wave++)
+                {
+                    float t = (age - wave * 0.16f) / CompletionRingTime;
+                    if (t < 0f || t > 1f) continue;
+                    float radius = Mathf.Lerp(NodeSizeMinimized * 0.4f, NodeSizeMinimized * 2.6f, 1f - Mathf.Pow(1f - t, 2f)) * zoom;
+                    var ringColor = completionRings[i].color;
+                    ringColor.a *= 1f - t;
+                    GUI.color = ringColor;
+                    GUI.DrawTexture(new Rect(ringCenter.x - radius, ringCenter.y - radius, radius * 2f, radius * 2f), TexBubble);
+                }
+                GUI.color = Color.white;
+            }
+
+            if (activeFlowTarget != null)
+            {
+                if (activeGlowNode == null || activeGlowNode.def != activeFlowTarget)
+                    activeGlowNode = nodes.FirstOrDefault(n => !n.isPhantom && !n.isGroupNode && n.def == activeFlowTarget);
+                if (activeGlowNode != null && activeGlowNode.state != NodeState.Hidden && activeGlowNode.matchesSearchCache)
+                {
+                    Vector2 glowCenter = WorldToScreen(activeGlowNode.drawPos);
+                    float breathe = 0.5f + 0.5f * Mathf.Sin(Time.realtimeSinceStartup * 2.4f);
+                    float glowRadius = NodeHaloRadius(activeGlowNode) * Mathf.Lerp(1.05f, 1.28f, breathe);
+                    GUI.color = new Color(1f, 0.78f, 0.34f, Mathf.Lerp(0.14f, 0.30f, breathe));
+                    GUI.DrawTexture(new Rect(glowCenter.x - glowRadius, glowCenter.y - glowRadius, glowRadius * 2f, glowRadius * 2f),
+                        activeGlowNode.DrawAsSquare ? TexSquare : TexBubble);
+                    GUI.color = Color.white;
+                }
+            }
+            else activeGlowNode = null;
+
+            if (Juice && selectedNode != null && selectedNode.isDragging && selectedNode.state != NodeState.Hidden)
+            {
+                Vector2 dragCenter = WorldToScreen(selectedNode.drawPos);
+                float dragRadius = NodeHaloRadius(selectedNode) * 1.22f;
+                GUI.color = new Color(0.70f, 0.90f, 1f, 0.22f);
+                GUI.DrawTexture(new Rect(dragCenter.x - dragRadius, dragCenter.y - dragRadius, dragRadius * 2f, dragRadius * 2f),
+                    selectedNode.DrawAsSquare ? TexSquare : TexBubble);
+                GUI.color = Color.white;
+            }
+
+            DrawQueuedNodeGlows(cameraOffset, zoom, pivot, viewPort);
 
             foreach (var node in nodes)
             {
@@ -2331,6 +3050,21 @@ namespace BetterResearchMenu
 
                 if (node.isPhantom)
                 {
+                    if (node.isHistorical && node.def != null)
+                    {
+                        var hSize = NodeSizeMinimized * zoom * HistoricalNodeScale;
+                        var hRect = new Rect(screenPos.x - hSize / 2f, screenPos.y - hSize / 2f, hSize, hSize);
+                        DrawBubble(hRect, node.def, IconPadding * zoom, activeProjects, bubbleTint: ColorHistoricalBubble, iconTint: ColorHistoricalIcon);
+                        if (zoom > ZoomThreshold)
+                        {
+                            GUI.color = ColorHistoricalLabel;
+                            DrawScaledLabel(new Rect(screenPos.x - (150f * zoom) / 2f, screenPos.y + hSize / 2f + 2f * zoom, 150f * zoom, 40f * zoom), node.def.LabelCap, zoom);
+                            GUI.color = Color.white;
+                            Text.Anchor = TextAnchor.UpperLeft;
+                        }
+                        continue;
+                    }
+
                     var size = NodeSizeMinimized * zoom;
                     var bubbleRect = new Rect(screenPos.x - size / 2f, screenPos.y - size / 2f, size, size);
                     GUI.color = new Color(0.6f, 0.7f, 1f, 0.85f);
@@ -2356,7 +3090,7 @@ namespace BetterResearchMenu
                     var drawState = (node.state == NodeState.Minimized || isHovering || isLocked) ? NodeState.Minimized : NodeState.Dot;
 
                     float baseSize = drawState == NodeState.Minimized ? NodeSizeMinimized : NodeSizeDot;
-                    var size = node.GetNodeSize(baseSize, drawState) * zoom * node.customScale;
+                    var size = node.GetNodeSize(baseSize, drawState) * zoom * node.customScale * NodePopScale(node) * NodeHoverScale(node);
                     if (isEmergence && drawState == NodeState.Minimized) size *= 1.5f;
                     var buttonRect = new Rect(screenPos.x - size / 2f, screenPos.y - size / 2f, size, size);
 
@@ -2400,7 +3134,7 @@ namespace BetterResearchMenu
                     continue;
                 }
 
-                var nodeSize = GetExpandedNodeSize(node);
+                var nodeSize = GetExpandedNodeSize(node) * NodePopScale(node) * NodeHoverScale(node);
                 var nodeRect = new Rect(screenPos.x - nodeSize / 2f, screenPos.y - nodeSize / 2f, nodeSize, nodeSize);
 
                 if (node == selectedNode)
@@ -2409,7 +3143,7 @@ namespace BetterResearchMenu
                     GUI.DrawTexture(nodeRect.ExpandedBy(10f * zoom), isSquare ? TexSquare : TexBubble);
                     GUI.color = Color.white;
                 }
-                if (node.isPhantom is false)
+                if (node.isPhantom is false && !GodModeReveal)
                     State.openedNodes.Add(node.def.defName);
                 var padding = node.UsesLargeNodeStyle ? IconPadding * 3f : IconPadding * node.DynamicScale;
                 bool isSilhouetted = !node.isFinishedCache;
@@ -2422,6 +3156,10 @@ namespace BetterResearchMenu
                 Text.Font = GameFont.Small;
                 Text.Anchor = TextAnchor.UpperLeft;
             }
+
+            DrawQueuedNodeBadges(cameraOffset, zoom, pivot, viewPort);
+
+            DrawQueuedFloaters(cameraOffset, zoom, pivot);
 
             DrawGraphControls(controlAreaRect);
 
@@ -2436,6 +3174,7 @@ namespace BetterResearchMenu
             TooltipHandler.TipRegion(fullscreenRect, "BRM_ToggleFullscreen".Translate());
 
             quickSearchWidget.OnGUI(searchBarRect, UpdateCustomSearch, UpdateCustomSearch);
+
 
             if (quickSearchWidget.filter.Active && currentSearchResults.Count > 0)
             {
@@ -2455,7 +3194,7 @@ namespace BetterResearchMenu
                 }
             }
 
-            if (layoutTicksRemaining > 0 || fastForwardTicks > 0)
+            if (layoutTicksRemaining > 0 || (fastForwardTicks > 0 && fastForwardBanner))
             {
                 Text.Anchor = TextAnchor.MiddleCenter;
                 Text.Font = GameFont.Medium;
@@ -2474,23 +3213,36 @@ namespace BetterResearchMenu
                 DrawTopBar(inRect);
                 DrawLeftBar(inRect);
             }
+            DrawBrowse(inRect);
             DrawBottomBar(inRect);
             DrawResearchQueue(queueProjects);
-            DrawHintOverlay(inRect);
-            if (selectedNode != null && !selectedNode.isPhantom && !selectedNode.isGroupNode)
+            DrawQueueTosses();
+
+            if (searchResultsRect.width > 0f)
             {
+                Widgets.BeginGroup(graphRect);
+                DrawSearchResults(searchResultsRect);
+                Widgets.EndGroup();
+            }
+            DrawHintOverlay(inRect);
+            if (RightPanelVisible)
+            {
+                var panelKey = selectedNode?.def?.defName ?? "none";
                 try
                 {
                     DrawRightPanel(inRect);
                 }
                 catch (Exception ex)
                 {
-                    Log.ErrorOnce("[BetterResearchMenu] Error drawing right panel for " + selectedNode.def.defName + ": " + ex, selectedNode.def.defName.GetHashCode());
+                    Log.ErrorOnce("[BetterResearchMenu] Error drawing right panel for " + panelKey + ": " + ex, panelKey.GetHashCode());
                     selectedNode = null;
                     selectedProject = null;
                 }
             }
         }
+
+        private Vector2 GraphPivot(Rect graphRect, Rect inRect) =>
+            new Vector2(graphRect.width / 2f, (inRect.height - TopBarHeight - 40f) / 2f);
 
         private void HandleInputs(Rect graphRect, Rect sliderExcl, Rect panelExcl, Rect searchBarExcl, Rect inRect, Rect queueExcl = default)
         {
@@ -2500,6 +3252,8 @@ namespace BetterResearchMenu
 
             Vector2 mousePos = Event.current.mousePosition;
             if (panelExcl.Contains(mousePos)) return;
+            if (browseExclRect.width > 0f && browseExclRect.Contains(mousePos)) return;
+            if (searchResultsRect.width > 0f && searchResultsRect.Contains(mousePos - new Vector2(graphRect.x, graphRect.y))) return;
             if (queueExcl.width > 0f && queueExcl.Contains(mousePos)) return;
 
             if (LeftBarVisible)
@@ -2515,17 +3269,32 @@ namespace BetterResearchMenu
 
             Vector2 localMousePos = mousePos - new Vector2(graphRect.x, graphRect.y);
 
+            if (searchResultsRect.width > 0f && searchResultsRect.Contains(localMousePos)) return;
+
             if (Event.current.type == EventType.MouseDown)
                 lastMousePos = localMousePos;
             if (Event.current.type == EventType.ScrollWheel && graphRect.Contains(Event.current.mousePosition))
             {
-                zoom -= Event.current.delta.y * zoomSensitivity;
-                zoom = Mathf.Clamp(zoom, minZoom, maxZoom);
+                float scroll = Event.current.delta.y * zoomSensitivity;
+                float nextZoom = zoom < ZoomFalloffStart
+                    ? zoom * Mathf.Exp(-scroll / ZoomFalloffStart)
+                    : zoom - scroll;
+                nextZoom = Mathf.Clamp(nextZoom, minZoom, maxZoom);
+
+                if (BetterResearchMenuMod.settings.zoomToCursor && !Mathf.Approximately(nextZoom, zoom))
+                {
+                    var anchor = localMousePos - GraphPivot(graphRect, inRect);
+                    cameraOffset += anchor * (1f / nextZoom - 1f / zoom);
+                    cachedCameraOffsets[$"{CurTab.defName}_{currentEra}_{GodModeReveal}"] = cameraOffset;
+                }
+
+                zoom = nextZoom;
                 Event.current.Use();
             }
 
             if (!sliderExcl.Contains(localMousePos) && !searchBarExcl.Contains(localMousePos) && isPanning && Event.current.type == EventType.MouseDrag)
             {
+                cameraEasing = false;
                 cameraOffset += (localMousePos - lastMousePos) / zoom;
                 lastMousePos = localMousePos;
                 cachedCameraOffsets[$"{CurTab.defName}_{currentEra}_{GodModeReveal}"] = cameraOffset;
@@ -2588,6 +3357,8 @@ namespace BetterResearchMenu
                         selectionLocked = false;
                         zoom = 1f;
                         InitPhysics(true);
+                        if (layoutTicksRemaining <= 0)
+                            NudgePhysics(EraSwitchBurstTicks, EraSwitchBurstPerFrame, EraSwitchBurstTemp, false);
                         SoundDefOf.TabOpen.PlayOneShotOnCamera();
                     }
                 }
@@ -2630,6 +3401,32 @@ namespace BetterResearchMenu
                     DefsOf.BRM_Advancement.PlayOneShotOnCamera();
                     VFETribalsCompat.GrantCornerstonePoint();
                 }
+            }
+        }
+
+        private void RefreshNodeStateCounts()
+        {
+            nodesReadyToPop = 0;
+            nodesSnoozed = 0;
+            nodesLocked = 0;
+            bool seedFinished = juiceFinishedSeen == null;
+            juiceFinishedSeen ??= new HashSet<string>();
+            for (int i = 0; i < nodes.Count; i++)
+            {
+                var n = nodes[i];
+                if (n.isPhantom || n.isGroupNode || n.def == null) continue;
+                if (n.isFinishedCache && juiceFinishedSeen.Add(n.def.defName) && !seedFinished
+                    && n.state != NodeState.Hidden)
+                    SpawnCompletionRing(n.drawPos, ColorRingFinished);
+                if (n.state == NodeState.Hidden || n.isFinishedCache) continue;
+                if (IsLockedNode(n))
+                {
+                    nodesLocked++;
+                    continue;
+                }
+                if (!IsCollapsedNode(n)) continue;
+                if (WasEverOpened(n)) nodesSnoozed++;
+                else nodesReadyToPop++;
             }
         }
 
@@ -2684,12 +3481,26 @@ namespace BetterResearchMenu
             }
         }
 
+        private void DrawEmptyRightPanel(Rect inRect)
+        {
+            var panelRect = new Rect(inRect.width - RightPanelWidth, TopBarHeight, RightPanelWidth, inRect.height - TopBarHeight - BottomBarHeight);
+            Widgets.DrawBoxSolid(panelRect, Widgets.WindowBGFillColor);
+            GUI.color = ColorNodeStateSummary;
+            using (new TextBlock(GameFont.Small, TextAnchor.MiddleCenter))
+                Widgets.Label(panelRect.ContractedBy(24f), "BRM_PinnedPanelEmpty".Translate());
+            GUI.color = Color.white;
+        }
+
         private void DrawRightPanel(Rect inRect)
         {
             float btnMargin = 5f;
             float btnSize = 24f;
 
-            if (selectedNode == null || selectedNode.isGroupNode || selectedNode.isPhantom) return;
+            if (!RightPanelHasContent)
+            {
+                if (PinRightPanel) DrawEmptyRightPanel(inRect);
+                return;
+            }
 
             var panelRect = new Rect(inRect.width - RightPanelWidth, TopBarHeight, RightPanelWidth, inRect.height - TopBarHeight - BottomBarHeight);
             Widgets.DrawBoxSolid(panelRect, Widgets.WindowBGFillColor);
@@ -2701,7 +3512,7 @@ namespace BetterResearchMenu
                 selectedNode = null;
                 selectedProject = null;
             }
-            if (Widgets.ButtonText(new Rect(panelRect.xMax - btnSize - 5, panelRect.y + btnMargin, btnSize, btnSize), "x", drawBackground: false, textColor: Color.white, doMouseoverSound: true))
+            if (!PinRightPanel && Widgets.ButtonText(new Rect(panelRect.xMax - btnSize - 5, panelRect.y + btnMargin, btnSize, btnSize), "x", drawBackground: false, textColor: Color.white, doMouseoverSound: true))
             {
                 selectedNode = null;
                 selectedProject = null;
@@ -2951,10 +3762,16 @@ namespace BetterResearchMenu
                 Messages.Message("BRM_RevealAllNothing".Translate(), MessageTypeDefOf.RejectInput, false);
                 return;
             }
-            foreach (var node in candidates)
+            float revealNow = Time.realtimeSinceStartup;
+            float revealSpread = Mathf.Min(0.03f, 1.5f / candidates.Count);
+            for (int i = 0; i < candidates.Count; i++)
             {
+                var node = candidates[i];
                 node.state = NodeState.Expanded;
                 State.nodeStates[node.def.defName] = NodeState.Expanded;
+                State.snoozedNodes?.Remove(node.def.defName);
+                MarkNodePop(node.def.defName);
+                MarkPopPulse(node.def.defName, revealNow + i * revealSpread);
             }
             RefreshExpandedChildCounts();
             FastForwardPhysics(false);
@@ -2963,6 +3780,22 @@ namespace BetterResearchMenu
 
         private void DrawGraphControls(Rect controlAreaRect)
         {
+            if (Time.realtimeSinceStartup - lastNodeStateCountTime > NodeStateCountInterval)
+            {
+                lastNodeStateCountTime = Time.realtimeSinceStartup;
+                RefreshNodeStateCounts();
+            }
+
+            nodeStateSummaryStyle ??= new GUIStyle(GUI.skin.label)
+            {
+                fontSize = NodeStateSummaryFontSize,
+                alignment = TextAnchor.LowerLeft,
+                wordWrap = false
+            };
+            nodeStateSummaryStyle.normal.textColor = ColorNodeStateSummary;
+            GUI.Label(new Rect(controlAreaRect.x, controlAreaRect.y - 19f, controlAreaRect.width, 14f),
+                "BRM_NodeStateSummary".Translate(nodesReadyToPop, nodesSnoozed, nodesLocked), nodeStateSummaryStyle);
+
             var physicsBtnRect = new Rect(controlAreaRect.x, controlAreaRect.y, ControlBtnSize, ControlBtnSize);
             var vanillaBtnRect = new Rect(physicsBtnRect.xMax + ControlBtnGap, controlAreaRect.y, ControlBtnSize, ControlBtnSize);
 
@@ -3023,6 +3856,7 @@ namespace BetterResearchMenu
             {
                 autoOpenEnabled = !autoOpenEnabled;
                 if (autoOpenEnabled) autoOpenTimer = BetterResearchMenuMod.settings.autoOpenRate;
+                BetterResearchMenuMod.instance?.WriteSettings();
                 SoundDefOf.Click.PlayOneShotOnCamera();
             }
             if (autoOpenRightClicked)
@@ -3076,6 +3910,40 @@ namespace BetterResearchMenu
             InitPhysics(true);
         }
 
+        private static bool IsResearchNowModifier() => Event.current.control || Event.current.command;
+
+        private void TryResearchNow(ResearchProjectDef def)
+        {
+            if (def == null) return;
+            if (def.IsFinished)
+            {
+                Messages.Message("BRM_QueueAlreadyFinished".Translate(def.LabelCap), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            if (def == Find.ResearchManager.currentProj)
+            {
+                Messages.Message("BRM_QueueAlreadyActive".Translate(def.LabelCap), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            if (!def.CanStartNow)
+            {
+                var reasons = GetLockedReasons(def);
+                Messages.Message("Locked".Translate() + (reasons.Count > 0 ? ": " + reasons[0] : ""), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+
+            var previous = Find.ResearchManager.currentProj;
+            AttemptBeginResearch(def);
+            if (Find.ResearchManager.currentProj != def) return;
+            ResearchQueue.Remove(def);
+
+            if (previous != null && previous != def && ResearchQueue.CanQueue(previous, out _))
+            {
+                ResearchQueue.InsertFront(previous);
+                Messages.Message("BRM_ResearchNowRequeued".Translate(def.LabelCap, previous.LabelCap), MessageTypeDefOf.TaskCompletion, false);
+            }
+        }
+
         private void ToggleQueueEntry(ResearchProjectDef def)
         {
             if (ResearchQueue.Contains(def))
@@ -3089,8 +3957,90 @@ namespace BetterResearchMenu
                 if (!reason.NullOrEmpty()) Messages.Message(reason, MessageTypeDefOf.RejectInput, false);
                 return;
             }
+            if (TryStartEmptyQueue(def)) return;
+
             ResearchQueue.Add(def);
+            QueueAddedEffect(def);
             SoundDefOf.Tick_High.PlayOneShotOnCamera();
+        }
+
+        private bool TryStartEmptyQueue(ResearchProjectDef def)
+        {
+            var manager = Find.ResearchManager;
+            if (manager == null || manager.currentProj != null || !def.CanStartNow) return false;
+
+            ResearchQueue.Prune();
+            if (ResearchQueue.Count > 0) return false;
+
+            AttemptBeginResearch(def);
+            return manager.currentProj == def;
+        }
+
+        private struct QueueRow
+        {
+            public ResearchProjectDef def;
+            public string groupRoot;
+            public bool isHeader;
+            public bool isCurrent;
+            public int hiddenCount;
+        }
+
+        private readonly List<QueueRow> queueRows = new List<QueueRow>();
+        private float queueScroll;
+        private float queueScrollTarget;
+
+        private void BuildQueueRows(List<ResearchProjectDef> queue)
+        {
+            queueRows.Clear();
+            var emittedGroups = new HashSet<string>();
+            var current = Find.ResearchManager?.currentProj;
+            if (current != null)
+                queueRows.Add(new QueueRow { def = current, isCurrent = true });
+
+            void EmitGroup(string root, ResearchProjectDef rootDef, List<ResearchProjectDef> members)
+            {
+                bool collapsed = ResearchQueueGroups.IsCollapsed(root);
+                queueRows.Add(new QueueRow
+                {
+                    def = rootDef,
+                    groupRoot = root,
+                    isHeader = true,
+                    hiddenCount = collapsed ? members.Count : 0
+                });
+
+                if (collapsed) return;
+                foreach (var member in members)
+                    queueRows.Add(new QueueRow { def = member, groupRoot = root });
+            }
+
+            foreach (var proj in queue)
+            {
+                string root = ResearchQueueGroups.GroupRootOf(proj);
+                if (root == null)
+                {
+                    queueRows.Add(new QueueRow { def = proj });
+                    continue;
+                }
+
+                if (!emittedGroups.Add(root)) continue;
+
+                var rootDef = DefDatabase<ResearchProjectDef>.GetNamedSilentFail(root);
+                if (rootDef == null) continue;
+
+                var members = new List<ResearchProjectDef>();
+                foreach (var other in queue)
+                    if (ResearchQueueGroups.GroupRootOf(other) == root) members.Add(other);
+
+                EmitGroup(root, rootDef, members);
+            }
+
+            foreach (var root in ResearchQueueGroups.Roots)
+            {
+                if (!emittedGroups.Add(root)) continue;
+                var rootDef = DefDatabase<ResearchProjectDef>.GetNamedSilentFail(root);
+                if (rootDef == null) continue;
+                EmitGroup(root, rootDef, new List<ResearchProjectDef>());
+            }
         }
 
         private Rect GetQueueStripRect(Rect inRect, int count, float panelWidth)
@@ -3106,132 +4056,458 @@ namespace BetterResearchMenu
             return new Rect(x, y, width, height);
         }
 
-        private static int QueueSlotOf(int index, int dragIndex, int dragTarget)
+        private Rect GetQueueHoverRect(Rect compact)
+        {
+            if (compact.width <= 0f) return default;
+            return new Rect(compact.x - QueueExtensionWidth, compact.y,
+                QueueExtensionWidth + compact.width, compact.height);
+        }
+
+        private static int QueueSlotOf(int index, int dragIndex, int dragTarget, int dragSpan)
         {
             if (dragIndex < 0 || dragTarget < 0) return index;
-            if (index == dragIndex) return dragTarget;
-            if (dragIndex < dragTarget && index > dragIndex && index <= dragTarget) return index - 1;
-            if (dragIndex > dragTarget && index >= dragTarget && index < dragIndex) return index + 1;
-            return index;
+            if (index >= dragIndex && index < dragIndex + dragSpan)
+                return dragTarget + (index - dragIndex);
+            int shifted = index > dragIndex ? index - dragSpan : index;
+            return shifted >= dragTarget ? shifted + dragSpan : shifted;
+        }
+
+        private bool HasPinnedCurrentRow => queueRows.Count > 0 && queueRows[0].isCurrent;
+
+        private bool CanPromoteToCurrent(ResearchProjectDef def) =>
+            def != null && !def.IsFinished && def != Find.ResearchManager?.currentProj && def.CanStartNow;
+
+        private int QueueDragSpan(int index)
+        {
+            if (index < 0 || index >= queueRows.Count || !queueRows[index].isHeader) return 1;
+            string root = queueRows[index].groupRoot;
+            int span = 1;
+            while (index + span < queueRows.Count && !queueRows[index + span].isHeader
+                   && queueRows[index + span].groupRoot == root) span++;
+            return span;
+        }
+
+        private void QueueDragBounds(int index, int first, int shown, out int lo, out int hi)
+        {
+            lo = Mathf.Max(first, HasPinnedCurrentRow && !CanPromoteToCurrent(queueRows[index].def) ? 1 : 0);
+            hi = first + shown - 1;
+            string root = queueRows[index].groupRoot;
+
+            if (queueRows[index].isHeader)
+            {
+                lo = Mathf.Max(first, HasPinnedCurrentRow ? 1 : 0);
+                hi = Mathf.Max(lo, first + shown - QueueDragSpan(index));
+                return;
+            }
+
+            if (root != null)
+            {
+                lo = hi = index;
+                while (lo - 1 >= first && !queueRows[lo - 1].isHeader && queueRows[lo - 1].groupRoot == root) lo--;
+                while (hi + 1 < first + shown && !queueRows[hi + 1].isHeader && queueRows[hi + 1].groupRoot == root) hi++;
+                return;
+            }
+
+        }
+
+        private int SnapQueueDragTarget(int dragIndex, int raw, int first, int shown)
+        {
+            if (queueRows[dragIndex].groupRoot != null && !queueRows[dragIndex].isHeader) return raw;
+
+            bool canPromote = HasPinnedCurrentRow && CanPromoteToCurrent(queueRows[dragIndex].def);
+            int best = dragIndex;
+            int bestDist = int.MaxValue;
+            for (int i = first; i < first + shown; i++)
+            {
+                var row = queueRows[i];
+                if (row.isCurrent && !(i == 0 && canPromote)) continue;
+                if (row.groupRoot != null && !row.isHeader) continue;
+                int dist = Mathf.Abs(i - raw);
+                if (dist >= bestDist) continue;
+                bestDist = dist;
+                best = i;
+            }
+            return best;
+        }
+
+        private bool QueueRowClicked(QueueRow row, Rect rowRect, Vector2 mousePos)
+        {
+            if (Event.current.type != EventType.MouseDown || !rowRect.Contains(mousePos)) return false;
+
+            if (row.isCurrent)
+            {
+                if (Event.current.button == 0) JumpToProject(row.def);
+                Event.current.Use();
+                return true;
+            }
+
+            if (row.isHeader)
+            {
+                if (Event.current.button != 1) return false;
+                ResearchQueueGroups.RemoveGroup(row.groupRoot);
+                SoundDefOf.Tick_Low.PlayOneShotOnCamera();
+                Event.current.Use();
+                return true;
+            }
+
+            if (Event.current.button != 2 && IsResearchNowModifier())
+            {
+                TryResearchNow(row.def);
+                Event.current.Use();
+                return true;
+            }
+            if (Event.current.button == 1)
+            {
+                if (row.groupRoot != null) SnoozeProject(row.def);
+                else ResearchQueue.Remove(row.def);
+                SoundDefOf.Tick_Low.PlayOneShotOnCamera();
+                Event.current.Use();
+                return true;
+            }
+            return false;
+        }
+
+        private void DrawQueueRowLabel(QueueRow row, float entryY)
+        {
+            var labelArea = new Rect(queueHoverRect.x, entryY, QueueExtensionWidth, QueueEntrySize);
+            Widgets.DrawBoxSolid(labelArea, row.isCurrent ? ColorQueueCurrentRow : ColorSearchResultsBg);
+
+            float indent = row.groupRoot != null && !row.isHeader ? QueueGroupIndent : 0f;
+
+            var costRect = new Rect(labelArea.xMax - 52f, labelArea.y, 46f, labelArea.height);
+            using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleRight))
+            {
+                GUI.color = ColorSearchResultCost;
+                Widgets.Label(costRect, row.isHeader && row.hiddenCount > 0
+                    ? "+" + row.hiddenCount
+                    : row.def.Cost.ToString("F0"));
+                GUI.color = Color.white;
+            }
+
+            var textRect = new Rect(labelArea.x + 6f + indent, labelArea.y, costRect.x - labelArea.x - 10f - indent, labelArea.height);
+            using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft))
+            {
+                if (row.isHeader) GUI.color = ColorQueueGroupHeader;
+                else if (row.isCurrent) GUI.color = ColorQueueCurrent;
+                else if (row.def.IsFinished) GUI.color = ColorEdgeFinished;
+                string label = row.isHeader
+                    ? (ResearchQueueGroups.IsCollapsed(row.groupRoot) ? "\u25b8 " : "\u25be ") + row.def.LabelCap
+                    : (string)row.def.LabelCap;
+                Widgets.Label(textRect, label.Truncate(textRect.width));
+                GUI.color = Color.white;
+            }
         }
 
         private void DrawResearchQueue(List<ResearchProjectDef> queue)
         {
-            if (queue.Count == 0 || queueStripRect.width <= 0f)
+            queueSlotRects.Clear();
+            if (queueRows.Count == 0 || queueStripRect.width <= 0f)
             {
                 queueDragIndex = -1;
                 return;
             }
 
-            var rect = queueStripRect;
+            var rect = queueCompactRect;
             Widgets.DrawBoxSolid(rect, new Color(0f, 0f, 0f, 0.5f));
             GUI.color = new Color(1f, 1f, 1f, 0.12f);
             Widgets.DrawBox(rect);
             GUI.color = Color.white;
 
             var activeProjects = GetActiveProjectsCached(CurTab);
+            bool pinnedCurrent = HasPinnedCurrentRow;
             float stride = QueueEntrySize + QueuePad;
             float firstSlotY = rect.y + QueuePad;
             int slots = Mathf.Max(1, Mathf.FloorToInt((rect.height - QueuePad) / stride));
-            bool overflow = queue.Count > slots;
-            int shown = overflow ? slots - 1 : queue.Count;
+            int shown = Mathf.Min(slots, queueRows.Count);
 
             Vector2 mousePos = Event.current.mousePosition;
-            if (queueDragIndex >= shown) queueDragIndex = -1;
+            var searchOverlay = SearchResultsWindowRect;
+            bool inputBlocked = searchOverlay.width > 0f && searchOverlay.Contains(mousePos);
+            if (inputBlocked) mousePos = new Vector2(-9999f, -9999f);
+
+            int maxQueueScroll = Mathf.Max(0, queueRows.Count - shown);
+            if (queueDragIndex < 0 && maxQueueScroll > 0 && Event.current.type == EventType.ScrollWheel
+                && queueStripRect.Contains(mousePos))
+            {
+                queueScrollTarget += Mathf.Sign(Event.current.delta.y);
+                Event.current.Use();
+            }
+            queueScrollTarget = Mathf.Clamp(queueScrollTarget, 0f, maxQueueScroll);
+            if (Event.current.type == EventType.Repaint)
+            {
+                queueScroll = Mathf.Lerp(queueScroll, queueScrollTarget,
+                    1f - Mathf.Exp(-Time.deltaTime * QueueScrollSmoothing));
+                if (Mathf.Abs(queueScroll - queueScrollTarget) < 0.002f) queueScroll = queueScrollTarget;
+            }
+            queueScroll = Mathf.Clamp(queueScroll, 0f, maxQueueScroll);
+
+            int dragFirst = Mathf.Clamp(Mathf.RoundToInt(queueScroll), 0, maxQueueScroll);
+            int firstRow = Mathf.Clamp(Mathf.FloorToInt(queueScroll), 0, Mathf.Max(0, queueRows.Count - 1));
+            int renderCount = Mathf.Min(shown + 1, queueRows.Count - firstRow);
+
+            if (queueDragIndex >= 0 && (queueDragIndex < dragFirst || queueDragIndex >= dragFirst + shown)) queueDragIndex = -1;
+            if (queueDragIndex >= 0 && queueRows[queueDragIndex].isCurrent)
+                queueDragIndex = -1;
 
             float carriedY = 0f;
             int dragTarget = -1;
+            int dragLo = dragFirst;
+            int dragHi = dragFirst + shown - 1;
+            int dragSpan = 1;
             if (queueDragIndex >= 0)
             {
-                carriedY = Mathf.Clamp(mousePos.y - queueDragGrabOffset, firstSlotY, firstSlotY + (shown - 1) * stride);
-                dragTarget = Mathf.Clamp(Mathf.RoundToInt((carriedY - firstSlotY) / stride), 0, shown - 1);
+                dragSpan = QueueDragSpan(queueDragIndex);
+                QueueDragBounds(queueDragIndex, dragFirst, shown, out dragLo, out dragHi);
+                carriedY = Mathf.Clamp(mousePos.y - queueDragGrabOffset,
+                    firstSlotY + (dragLo - queueScroll) * stride, firstSlotY + (dragHi - queueScroll) * stride);
+                dragTarget = Mathf.Clamp(Mathf.RoundToInt((carriedY - firstSlotY) / stride + queueScroll), dragLo, dragHi);
+                dragTarget = Mathf.Clamp(SnapQueueDragTarget(queueDragIndex, dragTarget, dragFirst, shown), dragLo, dragHi);
                 if (Mathf.Abs(mousePos.y - queueDragStartY) > 4f) queueDragMoved = true;
             }
 
-            for (int i = 0; i < shown; i++)
+            var clipRect = new Rect(queueHoverRect.x, rect.y, queueHoverRect.width, rect.height);
+            GUI.BeginClip(clipRect, new Vector2(-clipRect.x, -clipRect.y), Vector2.zero, false);
+            try
             {
-                var proj = queue[i];
-                int slot = QueueSlotOf(i, queueDragIndex, dragTarget);
-                bool carried = i == queueDragIndex && queueDragMoved;
-                float entryY = carried ? carriedY : firstSlotY + slot * stride;
-                var entryRect = new Rect(rect.x + QueuePad, entryY, QueueEntrySize, QueueEntrySize);
-
-                DrawBubble(entryRect, proj, 7f, activeProjects, drawSilhouette: false,
-                    square: ResearchNode.DynamicScalingMode && proj.IsFoundation());
-
-                using (new TextBlock(GameFont.Tiny, TextAnchor.LowerRight))
+                for (int i = firstRow; i < firstRow + renderCount; i++)
                 {
-                    GUI.color = new Color(1f, 1f, 1f, 0.75f);
-                    Widgets.Label(entryRect, (slot + 1).ToString());
-                    GUI.color = Color.white;
-                }
+                    var row = queueRows[i];
+                    int slot = QueueSlotOf(i, queueDragIndex, dragTarget, dragSpan);
+                    bool inBlock = queueDragIndex >= 0 && i >= queueDragIndex && i < queueDragIndex + dragSpan;
+                    bool carried = inBlock && queueDragMoved;
+                    float entryY = carried
+                        ? carriedY + (i - queueDragIndex) * stride
+                        : firstSlotY + (slot - queueScroll) * stride;
+                    var entryRect = new Rect(rect.x + QueuePad, entryY, QueueEntrySize, QueueEntrySize);
+                    if (!row.isHeader) queueSlotRects[row.def] = entryRect;
 
-                if (carried)
-                {
-                    Widgets.DrawHighlight(entryRect);
-                }
-                else if (queueDragIndex < 0 && Mouse.IsOver(entryRect))
-                {
-                    Widgets.DrawHighlight(entryRect);
-                    TooltipHandler.TipRegion(entryRect, "BRM_QueueTip".Translate(
-                        proj.LabelCap, "BRM_Points".Translate(proj.Cost), slot + 1));
-                }
+                    if (queueExpanded) DrawQueueRowLabel(row, entryY);
 
-                if (Event.current.type == EventType.MouseDown && entryRect.Contains(mousePos))
-                {
-                    if (Event.current.button == 1)
+                    bool promoting = carried && dragTarget == 0 && pinnedCurrent
+                        && !row.isCurrent && !row.isHeader;
+                    bool squareEntry = ResearchNode.DynamicScalingMode && row.def.IsFoundation();
+                    if (TossInFlight(row.def))
                     {
-                        ResearchQueue.Remove(proj);
-                        SoundDefOf.Tick_Low.PlayOneShotOnCamera();
+                        GUI.color = new Color(1f, 1f, 1f, 0.14f);
+                        GUI.DrawTexture(entryRect, squareEntry ? TexSquare : TexBubble);
+                        GUI.color = Color.white;
                     }
-                    else if (Event.current.button == 0)
+                    else
+                    {
+                        Color? entryTint = row.isCurrent || promoting ? ColorQueueCurrent
+                            : row.isHeader ? ColorQueueGroupHeader : (Color?)null;
+                        DrawBubble(ScaledAbout(entryRect, QueueLandPopScale(row.def)), row.def, 7f, activeProjects,
+                            drawSilhouette: false,
+                            bubbleTint: entryTint,
+                            square: squareEntry,
+                            plainTex: row.isCurrent || promoting);
+                    }
+
+                    if (row.groupRoot != null && !row.isHeader)
+                    {
+                        var tieRect = new Rect(rect.x + 1f, entryY, 2f, QueueEntrySize);
+                        Widgets.DrawBoxSolid(tieRect, ColorQueueGroupTie);
+                    }
+
+                    string badgeText = row.isCurrent || promoting ? "\u25b6"
+                        : row.isHeader && row.hiddenCount > 0 ? "+" + row.hiddenCount
+                        : (pinnedCurrent ? slot + 1 : slot + 2).ToString();
+                    Color badgeColor = row.isCurrent || promoting ? ColorQueueCurrent
+                        : row.isHeader ? ColorQueueGroupHeader
+                        : ColorQueueBadgeText;
+                    float badgeSize = QueueEntrySize * 0.44f;
+                    DrawQueueBadge(new Vector2(entryRect.xMax - QueueBadgeWidth(badgeText, badgeSize) * 0.5f,
+                        entryRect.yMax - badgeSize * 0.5f), badgeSize, badgeText, badgeColor);
+
+                    var hitRect = queueExpanded
+                        ? new Rect(queueHoverRect.x, entryY, queueHoverRect.width, QueueEntrySize)
+                        : entryRect;
+
+                    if (carried) Widgets.DrawHighlight(entryRect);
+                    else if (queueDragIndex < 0 && hitRect.Contains(mousePos)) Widgets.DrawHighlight(hitRect);
+
+                    if (QueueRowClicked(row, hitRect, mousePos)) break;
+                    if (Event.current.type == EventType.MouseDown && hitRect.Contains(mousePos) && Event.current.button == 0)
                     {
                         queueDragIndex = i;
                         queueDragMoved = false;
                         queueDragStartY = mousePos.y;
                         queueDragGrabOffset = mousePos.y - entryRect.y;
+                        Event.current.Use();
                     }
-                    Event.current.Use();
                 }
+            }
+            finally
+            {
+                GUI.EndClip();
             }
 
             if (queueDragIndex >= 0 && Event.current.rawType == EventType.MouseUp)
             {
                 if (queueDragMoved)
                 {
-                    if (dragTarget >= 0 && dragTarget != queueDragIndex)
-                        MoveQueueEntry(queue[queueDragIndex], queue[dragTarget]);
+                    if (dragTarget == 0 && HasPinnedCurrentRow
+                        && !queueRows[queueDragIndex].isCurrent && !queueRows[queueDragIndex].isHeader)
+                        PromoteQueueRowToCurrent(queueRows[queueDragIndex].def);
+                    else
+                        MoveQueueRow(queueDragIndex, dragTarget);
+                }
+                else if (queueRows[queueDragIndex].isHeader)
+                {
+                    ResearchQueueGroups.ToggleCollapsed(queueRows[queueDragIndex].groupRoot);
+                    SoundDefOf.Tick_Low.PlayOneShotOnCamera();
                 }
                 else
                 {
-                    JumpToProject(queue[queueDragIndex]);
+                    JumpToProject(queueRows[queueDragIndex].def);
                 }
                 queueDragIndex = -1;
                 queueDragMoved = false;
                 if (Event.current.type == EventType.MouseUp) Event.current.Use();
             }
+        }
 
-            if (overflow)
+        private void TryPopOpenGroupChild(ResearchProjectDef def)
+        {
+            if (def == null) return;
+            if (ResearchQueueGroups.GroupRootOf(def) == null) return;
+
+            if (State.snoozedNodes != null && State.snoozedNodes.Contains(def.defName)) return;
+            if (State.nodeStates.TryGetValue(def.defName, out var existing) && existing == NodeState.Expanded) return;
+
+            State.openedNodes ??= new HashSet<string>();
+            State.openedNodes.Add(def.defName);
+            State.nodeStates[def.defName] = NodeState.Expanded;
+
+            if (BetterResearchMenuMod.settings.maxExpandedNodes > 0)
             {
-                var moreRect = new Rect(rect.x + QueuePad, firstSlotY + shown * stride, QueueEntrySize, QueueEntrySize);
-                using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleCenter))
+                State.expandedNodeOrder.Remove(def.defName);
+                State.expandedNodeOrder.Add(def.defName);
+
+                while (State.expandedNodeOrder.Count > BetterResearchMenuMod.settings.maxExpandedNodes)
                 {
-                    GUI.color = new Color(1f, 1f, 1f, 0.6f);
-                    Widgets.Label(moreRect, "+" + (queue.Count - shown));
-                    GUI.color = Color.white;
+                    var oldestDefName = State.expandedNodeOrder[0];
+                    State.expandedNodeOrder.RemoveAt(0);
+                    if (State.nodeStates.TryGetValue(oldestDefName, out var old) && old == NodeState.Expanded)
+                    {
+                        State.nodeStates[oldestDefName] = NodeState.Minimized;
+                        var oldNode = nodes.FirstOrDefault(n => !n.isPhantom && n.def.defName == oldestDefName);
+                        if (oldNode != null) oldNode.state = NodeState.Minimized;
+                    }
                 }
+            }
+
+            var node = nodes.FirstOrDefault(n => !n.isPhantom && !n.isGroupNode && n.def == def);
+            if (node != null && node.state != NodeState.Hidden)
+            {
+                node.state = NodeState.Expanded;
+                MarkNodePop(def.defName);
+                MarkPopPulse(def.defName, Time.realtimeSinceStartup);
+                node.RefreshRecollapsed();
+                RefreshExpandedChildCounts();
+                physicsTemperature = Mathf.Max(physicsTemperature, 100f);
+                DefsOf.BRM_ExpandingNode.PlayOneShotOnCamera();
             }
         }
 
-        private void MoveQueueEntry(ResearchProjectDef moved, ResearchProjectDef target)
+        private void SnoozeProject(ResearchProjectDef def)
         {
-            var names = ResearchQueue.DefNames;
-            int from = names.IndexOf(moved.defName);
-            int to = names.IndexOf(target.defName);
-            if (from < 0 || to < 0 || from == to) return;
+            if (def == null) return;
+            State.nodeStates[def.defName] = NodeState.Minimized;
+            State.snoozedNodes ??= new HashSet<string>();
+            State.snoozedNodes.Add(def.defName);
+            var node = nodes.FirstOrDefault(n => !n.isPhantom && !n.isGroupNode && n.def == def);
+            if (node != null)
+            {
+                node.state = NodeState.Minimized;
+                node.RefreshRecollapsed();
+            }
+            ResearchQueue.Remove(def);
+            ResearchQueueGroups.GroupOf.Remove(def.defName);
+        }
 
-            names.RemoveAt(from);
-            names.Insert(to, moved.defName);
+        private void TryFollowProject(ResearchProjectDef def)
+        {
+            if (def == null) return;
+
+            if (ResearchQueueGroups.IsFollowed(def))
+            {
+                ResearchQueueGroups.RemoveGroup(def.defName);
+                Messages.Message("BRM_QueueFollowStopped".Translate(def.LabelCap), MessageTypeDefOf.TaskCompletion, false);
+                SoundDefOf.Tick_Low.PlayOneShotOnCamera();
+                return;
+            }
+
+            if (!ResearchQueueGroups.HasChildren(def))
+            {
+                ToggleQueueEntry(def);
+                return;
+            }
+
+            Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
+                "BRM_QueueFollowConfirm".Translate(def.LabelCap),
+                delegate
+                {
+                    ResearchQueueGroups.AddGroup(def);
+                    SoundDefOf.Tick_High.PlayOneShotOnCamera();
+                }, false));
+        }
+
+        private void PromoteQueueRowToCurrent(ResearchProjectDef def)
+        {
+            var previous = Find.ResearchManager?.currentProj;
+            TryResearchNow(def);
+            if (Find.ResearchManager?.currentProj != def) return;
+
+            float now = Time.realtimeSinceStartup;
+            queueLandPop[def.defName] = now;
+            if (previous != null) queueLandPop[previous.defName] = now;
+        }
+
+        private void MoveQueueRow(int fromRow, int toRow)
+        {
+            if (fromRow < 0 || toRow < 0 || fromRow == toRow) return;
+            if (fromRow >= queueRows.Count || toRow >= queueRows.Count) return;
+
+            var rows = new List<QueueRow>(queueRows);
+            int span = Mathf.Min(QueueDragSpan(fromRow), rows.Count - fromRow);
+            var moved = rows.GetRange(fromRow, span);
+            rows.RemoveRange(fromRow, span);
+            rows.InsertRange(Mathf.Clamp(toRow, 0, rows.Count), moved);
+
+            var names = ResearchQueue.DefNames;
+            var membersByRoot = new Dictionary<string, List<string>>();
+            foreach (var name in names)
+            {
+                if (!ResearchQueueGroups.GroupOf.TryGetValue(name, out var root)) continue;
+                if (!membersByRoot.TryGetValue(root, out var list))
+                {
+                    list = new List<string>();
+                    membersByRoot[root] = list;
+                }
+                list.Add(name);
+            }
+
+            var rebuilt = new List<string>();
+            var emitted = new HashSet<string>();
+            foreach (var row in rows)
+            {
+                if (row.isHeader)
+                {
+                    if (!ResearchQueueGroups.IsCollapsed(row.groupRoot)) continue;
+                    if (!membersByRoot.TryGetValue(row.groupRoot, out var members)) continue;
+                    foreach (var member in members)
+                        if (emitted.Add(member)) rebuilt.Add(member);
+                    continue;
+                }
+                if (row.isCurrent) continue;
+                if (emitted.Add(row.def.defName)) rebuilt.Add(row.def.defName);
+            }
+            foreach (var name in names)
+                if (emitted.Add(name)) rebuilt.Add(name);
+
+            names.Clear();
+            names.AddRange(rebuilt);
             SoundDefOf.Tick_High.PlayOneShotOnCamera();
         }
 
@@ -3244,8 +4520,8 @@ namespace BetterResearchMenu
             selectedNode = node;
             selectedProject = proj;
             selectionLocked = true;
-            cameraOffset = -node.pos;
-            cachedCameraOffsets[$"{CurTab.defName}_{currentEra}_{GodModeReveal}"] = cameraOffset;
+            EaseCameraTo(-node.pos);
+            cachedCameraOffsets[$"{CurTab.defName}_{currentEra}_{GodModeReveal}"] = cameraTarget;
         }
 
         private float GetExpandedNodeSize(ResearchNode node)
@@ -3260,9 +4536,10 @@ namespace BetterResearchMenu
             return Mathf.Abs(mousePos.x - screenPos.x) < size / 2f && Mathf.Abs(mousePos.y - screenPos.y) < size / 2f;
         }
 
-        private void DrawBubble(Rect rect, ResearchProjectDef proj, float iconPadding, List<ResearchProjectDef> activeProjs, bool drawSilhouette = false, Color? bubbleTint = null, bool square = false)
+        private void DrawBubble(Rect rect, ResearchProjectDef proj, float iconPadding, List<ResearchProjectDef> activeProjs, bool drawSilhouette = false, Color? bubbleTint = null, bool square = false, Color? iconTint = null, bool plainTex = false)
         {
-            var tex = proj.IsFinished ? (square ? TexGreenSquare : TexGreenBubble) : activeProjs.Contains(proj) ? (square ? TexOrangeSquare : TexOrangeBubble) : (square ? TexSquare : TexBubble);
+            var tex = plainTex || !proj.IsFinished && !activeProjs.Contains(proj) ? (square ? TexSquare : TexBubble)
+                : proj.IsFinished ? (square ? TexGreenSquare : TexGreenBubble) : (square ? TexOrangeSquare : TexOrangeBubble);
             if (bubbleTint.HasValue) GUI.color = bubbleTint.Value;
             GUI.DrawTexture(rect, tex);
             if (bubbleTint.HasValue) GUI.color = Color.white;
@@ -3278,7 +4555,7 @@ namespace BetterResearchMenu
 
             var info = GetProjInfo(proj);
             var iconRect = rect.ContractedBy(iconPadding);
-            Color? iconColor = drawSilhouette ? new Color(0.1f, 0.1f, 0.1f, 0.8f) : null;
+            Color? iconColor = drawSilhouette ? new Color(0.1f, 0.1f, 0.1f, 0.8f) : iconTint;
 
             if (info.hasEmergence && TechLevelIcons.TryGetValue(info.emergenceLevel, out var tIcon))
             {

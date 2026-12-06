@@ -2,7 +2,7 @@
 <Patch>
 
   <Operation Class="PatchOperationAddModExtension">
-    <xpath>Defs/ResearchProjectDef[defName="Ferny_Tables" or defName="Ferny_Chair" or defName="Ferny_Bridge" or defName="Ferny_Floors"]</xpath>
+    <xpath>Defs/ResearchProjectDef[defName="Ferny_Tables" or defName="Ferny_Chair" or defName="Ferny_Bridge" or defName="Ferny_Floors" or defName="Ferny_Door" or defName="Ferny_Wall"]</xpath>
     <value>
       <li Class="BetterResearchMenu.ResearchFoundationExtension"></li>
     </value>

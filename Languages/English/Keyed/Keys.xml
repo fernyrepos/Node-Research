@@ -9,6 +9,48 @@
   <BRM_NeverCollapseFoundations>Never auto-collapse foundation nodes</BRM_NeverCollapseFoundations>
   <BRM_DynamicScalingMode>Dynamic scaling mode</BRM_DynamicScalingMode>
   <BRM_DynamicScalingModeDesc>Foundations keep the normal node size and are drawn as squares instead of circles, and every node grows with the number of research projects that branch off it.</BRM_DynamicScalingModeDesc>
+  <BRM_ShowHistoricalPrerequisites>Show historical prerequisites in era tabs</BRM_ShowHistoricalPrerequisites>
+  <BRM_ShowHistoricalPrerequisitesDesc>Instead of branching every project straight off its era node, draw the actual prerequisite projects from earlier eras as darkened, non-interactive nodes in between.</BRM_ShowHistoricalPrerequisitesDesc>
+  <BRM_ZoomToCursor>Zoom toward the mouse cursor</BRM_ZoomToCursor>
+  <BRM_ZoomToCursorDesc>Scrolling zooms in on whatever is under the cursor instead of the centre of the view.</BRM_ZoomToCursorDesc>
+  <BRM_EnableAnimations>Enable animations</BRM_EnableAnimations>
+  <BRM_EnableAnimationsDesc>Light pulses along connections when you grab a node, node pop and hover effects, completion rings, and smooth camera movement.</BRM_EnableAnimationsDesc>
+  <BRM_QueuedFloat>QUEUED</BRM_QueuedFloat>
+  <BRM_PinRightPanel>Always show right panel</BRM_PinRightPanel>
+  <BRM_ResultRowTip>{0}\n\nLeft-click: jump to this node\nShift-click: add or remove from the queue\nCtrl-click: research this now</BRM_ResultRowTip>
+  <BRM_Browse>Browse</BRM_Browse>
+  <BRM_BrowseDesc>Browse research by state, era and connectivity.</BRM_BrowseDesc>
+  <BRM_BrowseReady>Ready</BRM_BrowseReady>
+  <BRM_BrowseSnoozed>Snoozed</BRM_BrowseSnoozed>
+  <BRM_BrowseLocked>Locked</BRM_BrowseLocked>
+  <BRM_BrowseEra>Era</BRM_BrowseEra>
+  <BRM_BrowseEraAny>Any</BRM_BrowseEraAny>
+  <BRM_BrowseSource>Source</BRM_BrowseSource>
+  <BRM_RevealsResearch>Reveals research</BRM_RevealsResearch>
+  <BRM_GatheringOverflow>Gathering research spilled over into the queue: {0}</BRM_GatheringOverflow>
+  <BRM_BrowseSourceAny>Any</BRM_BrowseSourceAny>
+  <BRM_BrowseSourceUnknown>Unknown</BRM_BrowseSourceUnknown>
+  <BRM_BrowseRandomize>Randomize order</BRM_BrowseRandomize>
+  <BRM_BrowseRandomizeDesc>Shuffle the results instead of sorting them by era and cost. The shuffle is re-rolled each time you tick this on, and stays put while it is on.</BRM_BrowseRandomizeDesc>
+  <BRM_BrowseOrphans>Orphaned only</BRM_BrowseOrphans>
+  <BRM_BrowseOrphansDesc>Only projects that nothing links into on the graph, because they have no prerequisites or because no prerequisite of theirs is drawn here.</BRM_BrowseOrphansDesc>
+  <BRM_BrowseFoundations>Foundations only</BRM_BrowseFoundations>
+  <BRM_BrowseFoundationsDesc>Only foundation projects, the ones that count towards advancing to the next era.</BRM_BrowseFoundationsDesc>
+  <BRM_BrowseResults>{0} results</BRM_BrowseResults>
+  <BRM_BrowseNoResults>Nothing matches these filters.</BRM_BrowseNoResults>
+  <BRM_FoundationsAlwaysVisible>Foundations always visible</BRM_FoundationsAlwaysVisible>
+  <BRM_FoundationsAlwaysVisibleDesc>Off by default. Keeps foundation projects on the graph even when "Restrict viewing future projects" would hide them for having unfinished prerequisites. They are still hidden by the tech level restriction.</BRM_FoundationsAlwaysVisibleDesc>
+  <BRM_ListHiddenUnlocks>Nodes list their future children</BRM_ListHiddenUnlocks>
+  <BRM_ListHiddenUnlocksDesc>Off by default. Adds a "Reveals research" section to the info panel naming the projects that finishing this one would bring into view.</BRM_ListHiddenUnlocksDesc>
+  <BRM_BrowseSourceDesc>Only list projects that come from one mod or DLC. The source is whichever mod actually defines the project, which may not be the mod that later changes its cost or prerequisites.</BRM_BrowseSourceDesc>
+  <BRM_RequireDevModeForSourceFilter>Require development mode for source filter in browser</BRM_RequireDevModeForSourceFilter>
+  <BRM_RequireDevModeForSourceFilterDesc>On by default. Hides the Source filter in the Browse panel unless development mode is active. Turn this off to keep the filter available during normal play.</BRM_RequireDevModeForSourceFilterDesc>
+  <BRM_PinRightPanelDesc>Off by default. Keeps the research info panel on the right of the window open at all times, instead of only while a node is selected. Its close button is hidden while this is on.</BRM_PinRightPanelDesc>
+  <BRM_PinnedPanelEmpty>Select a research project to see its details.</BRM_PinnedPanelEmpty>
+  <BRM_EnableGroupClouds>Group clouds (WIP)</BRM_EnableGroupClouds>
+  <BRM_EnableGroupCloudsDesc>Off by default. Draws soft coloured clouds around related research on the All tab, with labels that fade in as you zoom out. Related projects are also gently pulled together. Costs some performance on large mod lists.</BRM_EnableGroupCloudsDesc>
+  <BRM_GroupCloudCohesion>Group cloud cohesion</BRM_GroupCloudCohesion>
+  <BRM_GroupCloudCohesionDesc>How strongly projects in the same cloud pull toward each other. Set to 0 to draw the clouds without changing the layout.</BRM_GroupCloudCohesionDesc>
   <BRM_CollapseOnCompletion>Collapse node on research completion</BRM_CollapseOnCompletion>
   <BRM_MaxExpandedNodes>Max expanded nodes ({0})</BRM_MaxExpandedNodes>
   <BRM_Infinite>Infinite</BRM_Infinite>
@@ -20,6 +62,14 @@
   <BRM_MakeRecollapsedNodesRed>Make re-collapsed nodes red</BRM_MakeRecollapsedNodesRed>
   <BRM_ExemptRecollapsedNodesFromAutoOpen>Exempt re-collapsed nodes from auto open</BRM_ExemptRecollapsedNodesFromAutoOpen>
   <BRM_AdvancementTiedTo>Advancement tied to: {0}</BRM_AdvancementTiedTo>
+  <BRM_TabGeneral>General</BRM_TabGeneral>
+  <BRM_TabGraph>Graph</BRM_TabGraph>
+  <BRM_TabEmergence>Emergence</BRM_TabEmergence>
+  <BRM_TabInterface>Interface</BRM_TabInterface>
+  <BRM_ResetToDefault>Reset to default...</BRM_ResetToDefault>
+  <BRM_ResetThisTab>Reset {0} tab</BRM_ResetThisTab>
+  <BRM_ResetAll>Reset all settings</BRM_ResetAll>
+  <BRM_ResetAllConfirm>Reset every Node Research setting back to its default value?</BRM_ResetAllConfirm>
   <BRM_Foundations>Foundations</BRM_Foundations>
   <BRM_EraCompletion>Era completion</BRM_EraCompletion>
   <BRM_EraCompletionPercentage>Percentage of era research required: {0}</BRM_EraCompletionPercentage>
@@ -33,13 +83,16 @@
   <BRM_Researching>Researching...</BRM_Researching>
   <BRM_CurrentlyResearching>Currently researching: {0}</BRM_CurrentlyResearching>
   <BRM_FoundationsComplete>{0}/{1} foundations complete</BRM_FoundationsComplete>
+  <BRM_NodeStateSummary>{0} ready, {1} snoozed, {2} locked</BRM_NodeStateSummary>
   <BRM_ProjectsComplete>{0}/{1} projects complete</BRM_ProjectsComplete>
   <BRM_RequiresDiscovery>This node requires discovery of something in the world.</BRM_RequiresDiscovery>
   <BRM_Undiscovered>Undiscovered</BRM_Undiscovered>
   <BRM_Continue>Continue</BRM_Continue>
   <BRM_Foundation>FOUNDATION</BRM_Foundation>
   <BRM_Points>{0} points</BRM_Points>
-  <BRM_QueueTip>{0}\n{1}\n\nQueue position {2}.\n\nLeft-click: jump to this node\nRight-click: remove from queue</BRM_QueueTip>
+  <BRM_QueueFollowConfirm>Would you like to queue all future children of {0} that are discovered?</BRM_QueueFollowConfirm>
+  <BRM_QueueFollowStopped>No longer following {0}.</BRM_QueueFollowStopped>
+  <BRM_QueueTip>{0}\n{1}\n\nQueue position {2}.\n\nLeft-click: jump to this node\nCtrl-click: research this now\nRight-click: remove from queue</BRM_QueueTip>
   <BRM_QueueStarted>Starting queued research: {0}</BRM_QueueStarted>
   <BRM_QueueAlreadyFinished>{0} is already researched.</BRM_QueueAlreadyFinished>
   <BRM_QueueAlreadyActive>{0} is already being researched.</BRM_QueueAlreadyActive>
@@ -73,11 +126,13 @@
   <BRM_EmergenceDesc>Advance to the {0} era.</BRM_EmergenceDesc>
   <BRM_RequiresAllFoundations>Requires all foundations to be completed.</BRM_RequiresAllFoundations>
   <BRM_RequiresEraCompletion>Requires {0} of era projects to be completed.</BRM_RequiresEraCompletion>
-  <BRM_TutorialHintCollapse>right-click to collapse nodes you are uninterested in</BRM_TutorialHintCollapse>
-  <BRM_TutorialHintQueue>shift-click to queue nodes for later</BRM_TutorialHintQueue>
-  <BRM_HintFoundationDiscovered>foundation discovered</BRM_HintFoundationDiscovered>
-  <BRM_HintReadyToEmerge>ready to emerge</BRM_HintReadyToEmerge>
+  <BRM_TutorialHintCollapse>Right-click to collapse nodes you are uninterested in.</BRM_TutorialHintCollapse>
+  <BRM_ResearchNowRequeued>Now researching {0}. {1} moved to the front of the queue.</BRM_ResearchNowRequeued>
+  <BRM_TutorialHintQueue>Shift-click to queue nodes for later.</BRM_TutorialHintQueue>
+  <BRM_HintFoundationDiscovered>Foundation discovered.</BRM_HintFoundationDiscovered>
+  <BRM_HintReadyToEmerge>Ready to emerge.</BRM_HintReadyToEmerge>
   <BRM_EmergenceThreatWarning>Emerging into the next era will allow factions of one higher era above yours to begin seeing you as a threat. Be prepared for additional confrontation if you choose to advance forward now.</BRM_EmergenceThreatWarning>
   <BRM_AnimalResearchTip>To obtain research in the Animal era, select a project then perform a tribal gathering at a campfire.</BRM_AnimalResearchTip>
   <BRM_RepublicResearchTip>This project has a significantly increased cost due to it being proprietary technology. An easier method of learning this technology would be visiting the republics in person on the world map.</BRM_RepublicResearchTip>
+  <BRM_ResearchFinishedMessage>Research complete: {0}.</BRM_ResearchFinishedMessage>
 </LanguageData>

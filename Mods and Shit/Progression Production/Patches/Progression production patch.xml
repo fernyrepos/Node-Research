@@ -36,15 +36,4 @@
     </match>
   </Operation>
 
-
-<Operation Class="PatchOperationAddModExtension">
-    <xpath>Defs/VFETribals.TribalResearchProjectDef[defName="VFET_Fire"]</xpath>
-  <value>
-    <li Class="BetterResearchMenu.ResearchIconExtension">
-      <texPath>ResearchIcons/Campfire</texPath>
-      <!-- <markerTexPath>marker icon</markerTexPath> -->
-    </li>
-  </value>
-</Operation>
-
 </Patch>

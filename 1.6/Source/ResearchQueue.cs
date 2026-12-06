@@ -40,6 +40,13 @@ namespace BetterResearchMenu
             if (def != null && !Contains(def)) DefNames.Add(def.defName);
         }
 
+        public static void InsertFront(ResearchProjectDef def)
+        {
+            if (def == null) return;
+            DefNames.Remove(def.defName);
+            DefNames.Insert(0, def.defName);
+        }
+
         public static void Remove(ResearchProjectDef def)
         {
             if (def != null) DefNames.Remove(def.defName);
@@ -72,19 +79,34 @@ namespace BetterResearchMenu
 
         public static bool StartNext()
         {
+            bool log = Prefs.DevMode;
+            if (log) Log.Message($"[BRM] StartNext entry: current={Find.ResearchManager.currentProj?.defName ?? "null"} queue=[{string.Join(", ", DefNames)}]");
             Prune();
+            if (log) Log.Message($"[BRM] StartNext after prune: queue=[{string.Join(", ", DefNames)}]");
             for (int i = 0; i < DefNames.Count; i++)
             {
                 var def = DefDatabase<ResearchProjectDef>.GetNamedSilentFail(DefNames[i]);
-                if (def == null || !def.CanStartNow) continue;
+                if (def == null)
+                {
+                    if (log) Log.Message($"[BRM]   {DefNames[i]}: def not found");
+                    continue;
+                }
+                if (!def.CanStartNow)
+                {
+                    if (log) Log.Message($"[BRM]   {def.defName}: CanStartNow=false (techLevel={def.techLevel} factionTech={Faction.OfPlayer.def.techLevel} prereqsDone={def.PrerequisitesCompleted} finished={def.IsFinished})");
+                    continue;
+                }
+                if (log) Log.Message($"[BRM]   {def.defName}: starting");
 
                 DefNames.RemoveAt(i);
+                State.queueActive = def.defName;
                 Find.ResearchManager.SetCurrentProject(def);
                 SoundDefOf.ResearchStart.PlayOneShotOnCamera();
                 TutorSystem.Notify_Event("StartResearchProject");
                 Messages.Message("BRM_QueueStarted".Translate(def.LabelCap), MessageTypeDefOf.PositiveEvent, false);
                 return true;
             }
+            if (log) Log.Message("[BRM] StartNext: nothing startable");
             return false;
         }
     }

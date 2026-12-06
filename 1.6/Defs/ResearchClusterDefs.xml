@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <BetterResearchMenu.ResearchClusterDef>
+    <defName>Ferny_CloudWeapons</defName>
+    <label>Weapons</label>
+    <seedMods>
+      <li>ferny.progressionarsenal</li>
+    </seedMods>
+    <color>(0.72, 0.28, 0.28)</color>
+    <maxDepth>3</maxDepth>
+    <seeds>
+      <li>RecurveBow</li>
+      <li>LongBlades</li>
+      <li>Greatbow</li>
+      <li>Gunsmithing</li>
+      <li>BlowbackOperation</li>
+      <li>GasOperation</li>
+      <li>PrecisionRifling</li>
+      <li>MultibarrelWeapons</li>
+      <li>ChargedShot</li>
+      <li>IEDs</li>
+      <li MayRequire="ludeon.rimworld.royalty">CompactWeaponry</li>
+      <li MayRequire="ludeon.rimworld.odyssey">BeamWeapons</li>
+      <li MayRequire="ludeon.rimworld.anomaly">InsanityWeaponry</li>
+      <li MayRequire="ludeon.rimworld.anomaly">MutationWeaponry</li>
+    </seeds>
+  </BetterResearchMenu.ResearchClusterDef>
+
+  <BetterResearchMenu.ResearchClusterDef>
+    <defName>Ferny_CloudDefence</defName>
+    <label>Defence</label>
+    <color>(0.80, 0.52, 0.24)</color>
+    <maxDepth>3</maxDepth>
+    <seeds>
+      <li>GunTurrets</li>
+      <li>FoamTurret</li>
+      <li>HeavyTurrets</li>
+      <li>SniperTurret</li>
+      <li>RocketswarmLauncher</li>
+      <li>Mortars</li>
+      <li>SmokepopBelt</li>
+      <li>ShieldBelt</li>
+      <li>Firefoam</li>
+      <li>Autodoors</li>
+      <li MayRequire="ludeon.rimworld.anomaly">TurretPack</li>
+      <li MayRequire="ludeon.rimworld.anomaly">SecurityDoor</li>
+      <li MayRequire="ludeon.rimworld.odyssey">HunterDrones</li>
+    </seeds>
+  </BetterResearchMenu.ResearchClusterDef>
+
+  <BetterResearchMenu.ResearchClusterDef>
+    <defName>Ferny_CloudArmour</defName>
+    <label>Armour</label>
+    <seedMods>
+      <li>ferny.progressionattire</li>
+    </seedMods>
+    <color>(0.58, 0.58, 0.68)</color>
+    <maxDepth>2</maxDepth>
+    <seeds>
+      <li>ComplexClothing</li>
+      <li>PlateArmor</li>
+      <li>FlakArmor</li>
+      <li>ReconArmor</li>
+      <li>PoweredArmor</li>
+      <li>Devilstrand</li>
+      <li MayRequire="ludeon.rimworld.royalty">CataphractArmor</li>
+      <li MayRequire="ludeon.rimworld.royalty">NobleApparel</li>
+      <li MayRequire="ludeon.rimworld.royalty">RoyalApparel</li>
+      <li MayRequire="ludeon.rimworld.royalty">JumpPack</li>
+    </seeds>
+  </BetterResearchMenu.ResearchClusterDef>
+
+  <BetterResearchMenu.ResearchClusterDef>
+    <defName>Ferny_CloudBionics</defName>
+    <label>Bionics</label>
+    <seedMods>
+      <li>ferny.progressionbionics</li>
+    </seedMods>
+    <color>(0.35, 0.68, 0.72)</color>
+    <priority>1</priority>
+    <maxDepth>3</maxDepth>
+    <seeds>
+      <li>Prosthetics</li>
+      <li>Bionics</li>
+      <li MayRequire="ludeon.rimworld.royalty">SpecializedLimbs</li>
+      <li MayRequire="ludeon.rimworld.royalty">BrainWiring</li>
+      <li MayRequire="ludeon.rimworld.royalty">NeuralComputation</li>
+      <li MayRequire="ludeon.rimworld.royalty">SkinHardening</li>
+      <li MayRequire="ludeon.rimworld.ideology">NeuralSupercharger</li>
+    </seeds>
+  </BetterResearchMenu.ResearchClusterDef>
+
+  <BetterResearchMenu.ResearchClusterDef>
+    <defName>Ferny_CloudMedicine</defName>
+    <label>Medicine</label>
+    <color>(0.42, 0.74, 0.52)</color>
+    <maxDepth>3</maxDepth>
+    <seeds>
+      <li>MedicineProduction</li>
+      <li>HospitalBed</li>
+      <li>VitalsMonitor</li>
+      <li>SterileMaterials</li>
+      <li>Cryptosleep</li>
+      <li MayRequire="ludeon.rimworld.royalty">HealingFactors</li>
+      <li MayRequire="ludeon.rimworld.royalty">ArtificialMetabolism</li>
+      <li MayRequire="ludeon.rimworld.royalty">FleshShaping</li>
+      <li MayRequire="ludeon.rimworld.royalty">MolecularAnalysis</li>
+      <li MayRequire="ludeon.rimworld.ideology">Biosculpting</li>
+      <li MayRequire="ludeon.rimworld.ideology">Bioregeneration</li>
+    </seeds>
+  </BetterResearchMenu.ResearchClusterDef>
+
+  <BetterResearchMenu.ResearchClusterDef>
+    <defName>Ferny_CloudDrugs</defName>
+    <label>Drugs</label>
+    <seedMods>
+      <li>ferny.progressiondrugs</li>
+      <li>ushanka.luciferiumexpansion</li>
+    </seedMods>
+    <color>(0.68, 0.42, 0.74)</color>
+    <priority>1</priority>
+    <maxDepth>2</maxDepth>
+    <seeds>
+      <li>DrugProduction</li>
+      <li>PsychoidBrewing</li>
+      <li>PsychiteRefining</li>
+      <li>WakeUpProduction</li>
+      <li>GoJuiceProduction</li>
+      <li>PenoxycylineProduction</li>
+      <li MayRequire="ludeon.rimworld.royalty">VenomSynthesis</li>
+      <li MayRequire="ludeon.rimworld.anomaly">SerumSynthesis</li>
+    </seeds>
+  </BetterResearchMenu.ResearchClusterDef>
+
+  <BetterResearchMenu.ResearchClusterDef>
+    <defName>Ferny_CloudFood</defName>
+    <label>Food</label>
+    <seedMods>
+      <li>ferny.progressionkitchen</li>
+      <li>ferny.progressionagriculture</li>
+    </seedMods>
+    <color>(0.78, 0.70, 0.34)</color>
+    <maxDepth>3</maxDepth>
+    <seeds>
+      <li>Brewing</li>
+      <li>Cocoa</li>
+      <li>Pemmican</li>
+      <li>NutrientPaste</li>
+      <li>PackagedSurvivalMeal</li>
+      <li>Hydroponics</li>
+      <li>TreeSowing</li>
+      <li MayRequire="ludeon.rimworld.odyssey">Fishing</li>
+      <li MayRequire="ludeon.rimworld.biotech">GrowthVats</li>
+    </seeds>
+  </BetterResearchMenu.ResearchClusterDef>
+
+  <BetterResearchMenu.ResearchClusterDef>
+    <defName>Ferny_CloudPower</defName>
+    <label>Power</label>
+    <color>(0.86, 0.80, 0.40)</color>
+    <maxDepth>2</maxDepth>
+    <seeds>
+      <li>Electricity</li>
+      <li>Batteries</li>
+      <li>BiofuelRefining</li>
+      <li>WatermillGenerator</li>
+      <li>SolarPanels</li>
+      <li>GeothermalPower</li>
+      <li MayRequire="ludeon.rimworld.biotech">ToxifierGenerator</li>
+      <li MayRequire="ludeon.rimworld.anomaly">BioferriteGenerator</li>
+    </seeds>
+  </BetterResearchMenu.ResearchClusterDef>
+
+  <BetterResearchMenu.ResearchClusterDef>
+    <defName>Ferny_CloudProduction</defName>
+    <label>Production</label>
+    <seedMods>
+      <li>ferny.progressionproduction</li>
+    </seedMods>
+    <color>(0.62, 0.56, 0.46)</color>
+    <maxDepth>1</maxDepth>
+    <seeds>
+      <li>Stonecutting</li>
+      <li>Smithing</li>
+      <li>Machining</li>
+      <li>ComplexFurniture</li>
+      <li>CarpetMaking</li>
+      <li>Fabrication</li>
+      <li>AdvancedFabrication</li>
+      <li>DeepDrilling</li>
+      <li>GroundPenetratingScanner</li>
+      <li>LongRangeMineralScanner</li>
+    </seeds>
+  </BetterResearchMenu.ResearchClusterDef>
+
+  <BetterResearchMenu.ResearchClusterDef>
+    <defName>Ferny_CloudMechanoids</defName>
+    <label>Mechanoids</label>
+    <seedMods>
+      <li>ferny.progressionrobotics2</li>
+    </seedMods>
+    <color>(0.44, 0.40, 0.64)</color>
+    <priority>2</priority>
+    <maxDepth>3</maxDepth>
+    <seeds>
+      <li MayRequire="ludeon.rimworld.biotech">BasicMechtech</li>
+      <li MayRequire="ludeon.rimworld.biotech">StandardMechtech</li>
+      <li MayRequire="ludeon.rimworld.biotech">HighMechtech</li>
+      <li MayRequire="ludeon.rimworld.biotech">UltraMechtech</li>
+      <li MayRequire="ludeon.rimworld.biotech">WastepackAtomizer</li>
+    </seeds>
+  </BetterResearchMenu.ResearchClusterDef>
+
+  <BetterResearchMenu.ResearchClusterDef>
+    <defName>Ferny_CloudGenetics</defName>
+    <label>Genetics</label>
+    <seedMods></seedMods>
+    <color>(0.78, 0.44, 0.58)</color>
+    <priority>2</priority>
+    <maxDepth>3</maxDepth>
+    <seeds>
+      <li MayRequire="ludeon.rimworld.biotech">Xenogermination</li>
+      <li MayRequire="ludeon.rimworld.biotech">GeneProcessor</li>
+      <li MayRequire="ludeon.rimworld.biotech">Archogenetics</li>
+      <li MayRequire="ludeon.rimworld.biotech">Deathrest</li>
+      <li MayRequire="ludeon.rimworld.biotech">FertilityProcedures</li>
+    </seeds>
+  </BetterResearchMenu.ResearchClusterDef>
+
+  <BetterResearchMenu.ResearchClusterDef>
+    <defName>Ferny_CloudAnomaly</defName>
+    <label>Anomaly</label>
+    <color>(0.52, 0.22, 0.44)</color>
+    <priority>2</priority>
+    <maxDepth>3</maxDepth>
+    <seeds>
+      <li MayRequire="ludeon.rimworld.anomaly">BioferriteExtraction</li>
+      <li MayRequire="ludeon.rimworld.anomaly">EntityContainment</li>
+      <li MayRequire="ludeon.rimworld.anomaly">BasicPsychicRituals</li>
+      <li MayRequire="ludeon.rimworld.anomaly">AdvancedPsychicRituals</li>
+      <li MayRequire="ludeon.rimworld.anomaly">GhoulInfusion</li>
+      <li MayRequire="ludeon.rimworld.anomaly">DeadlifeDust</li>
+    </seeds>
+  </BetterResearchMenu.ResearchClusterDef>
+
+  <BetterResearchMenu.ResearchClusterDef>
+    <defName>Ferny_CloudSpaceflight</defName>
+    <label>Spaceflight</label>
+    <color>(0.34, 0.50, 0.80)</color>
+    <priority>2</priority>
+    <maxDepth>3</maxDepth>
+    <seeds>
+      <li>TransportPod</li>
+      <li>ShipBasics</li>
+      <li MayRequire="ludeon.rimworld.odyssey">BasicGravtech</li>
+      <li MayRequire="ludeon.rimworld.odyssey">OrbitalTech</li>
+      <li MayRequire="ludeon.rimworld.odyssey">Shuttles</li>
+      <li MayRequire="ludeon.rimworld.odyssey">HeavyBridges</li>
+    </seeds>
+  </BetterResearchMenu.ResearchClusterDef>
+
+  <BetterResearchMenu.ResearchClusterDef>
+    <defName>Ferny_CloudInsectoids</defName>
+    <label>Insectoids</label>
+    <seedMods>
+      <li>ferny.progressionhives</li>
+    </seedMods>
+    <color>(0.60, 0.70, 0.20)</color>
+    <priority>2</priority>
+    <maxDepth>3</maxDepth>
+  </BetterResearchMenu.ResearchClusterDef>
+
+</Defs>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/BetterResearchMenu.ResearchClusterDef[defName="Ferny_CloudFood"]/seedMods</xpath>
+    <value>
+        <li>ferny.progressionkitchen</li>
+    </value>
+  </Operation>
+
+</Patch>

@@ -10,12 +10,20 @@ namespace BetterResearchMenu
         public bool restrictResearchToTechLevel = true;
         public bool restrictViewingFutureTechLevels = true;
         public bool restrictViewingFutureProjects = true;
+        public bool foundationsAlwaysVisible = false;
         public bool enableTechAdvancement = true;
         public bool disableVFETribalsAdvancement = true;
         public bool startCollapsed = false;
         public bool neverCollapseFoundations = true;
         public bool dynamicScalingMode = true;
         public bool physicsEnabled = true;
+        public bool showHistoricalPrerequisites = true;
+        public bool zoomToCursor = false;
+        public bool pinRightPanel = false;
+        public bool requireDevModeForSourceFilter = true;
+        public bool enableAnimations = true;
+        public bool enableGroupClouds = false;
+        public float groupCloudCohesion = 1f;
 
         public bool collapseOnCompletion = false;
         public int maxExpandedNodes = -1;
@@ -24,11 +32,13 @@ namespace BetterResearchMenu
         public bool hideDiscoveryLockedNodes = false;
         public bool obscureDiscoveryLockedNodeDetails = false;
         public bool hideUnlockedWithSection = true;
+        public bool listHiddenUnlocks = false;
         public bool makeRecollapsedNodesRed = true;
         public bool exemptRecollapsedNodesFromAutoOpen = true;
         public AdvancementType advancementTiedTo = AdvancementType.Foundations;
         public float eraCompletionPercentage = 1f;
         public float autoOpenRate = 0.3f;
+        public bool autoOpenEnabled = false;
 
         public bool revealAllInGodMode = true;
         public bool revealMysteryNodeOnHover = false;
@@ -50,12 +60,20 @@ namespace BetterResearchMenu
             Scribe_Values.Look(ref restrictResearchToTechLevel, "restrictResearchToTechLevel", true);
             Scribe_Values.Look(ref restrictViewingFutureTechLevels, "restrictViewingFutureTechLevels", true);
             Scribe_Values.Look(ref restrictViewingFutureProjects, "restrictViewingFutureProjects", true);
+            Scribe_Values.Look(ref foundationsAlwaysVisible, "foundationsAlwaysVisible", false);
             Scribe_Values.Look(ref enableTechAdvancement, "enableTechAdvancement", true);
             Scribe_Values.Look(ref disableVFETribalsAdvancement, "disableVFETribalsAdvancement", true);
             Scribe_Values.Look(ref startCollapsed, "startCollapsed", false);
             Scribe_Values.Look(ref neverCollapseFoundations, "neverCollapseFoundations", true);
             Scribe_Values.Look(ref dynamicScalingMode, "dynamicScalingMode", true);
             Scribe_Values.Look(ref physicsEnabled, "physicsEnabled", true);
+            Scribe_Values.Look(ref showHistoricalPrerequisites, "showHistoricalPrerequisites", true);
+            Scribe_Values.Look(ref zoomToCursor, "zoomToCursor", false);
+            Scribe_Values.Look(ref pinRightPanel, "pinRightPanel", false);
+            Scribe_Values.Look(ref requireDevModeForSourceFilter, "requireDevModeForSourceFilter", true);
+            Scribe_Values.Look(ref enableAnimations, "enableAnimations", true);
+            Scribe_Values.Look(ref enableGroupClouds, "enableGroupClouds", false);
+            Scribe_Values.Look(ref groupCloudCohesion, "groupCloudCohesion", 1f);
 
             Scribe_Values.Look(ref collapseOnCompletion, "collapseOnCompletion", false);
             Scribe_Values.Look(ref maxExpandedNodes, "maxExpandedNodes", -1);
@@ -64,11 +82,13 @@ namespace BetterResearchMenu
             Scribe_Values.Look(ref hideDiscoveryLockedNodes, "hideDiscoveryLockedNodes", false);
             Scribe_Values.Look(ref obscureDiscoveryLockedNodeDetails, "obscureDiscoveryLockedNodeDetails", false);
             Scribe_Values.Look(ref hideUnlockedWithSection, "hideUnlockedWithSection", true);
+            Scribe_Values.Look(ref listHiddenUnlocks, "listHiddenUnlocks", false);
             Scribe_Values.Look(ref makeRecollapsedNodesRed, "makeRecollapsedNodesRed", true);
             Scribe_Values.Look(ref exemptRecollapsedNodesFromAutoOpen, "exemptRecollapsedNodesFromAutoOpen", true);
             Scribe_Values.Look(ref advancementTiedTo, "advancementTiedTo", AdvancementType.Foundations);
             Scribe_Values.Look(ref eraCompletionPercentage, "eraCompletionPercentage", 1f);
             Scribe_Values.Look(ref autoOpenRate, "autoOpenRate", 0.3f);
+            Scribe_Values.Look(ref autoOpenEnabled, "autoOpenEnabled", false);
 
             Scribe_Values.Look(ref revealAllInGodMode, "revealAllInGodMode", true);
             Scribe_Values.Look(ref revealMysteryNodeOnHover, "revealMysteryNodeOnHover", false);
